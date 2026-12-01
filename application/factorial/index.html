@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Doménica Arias · Application for Factorial</title>
+<meta name="description" content="Doménica Arias — application for CX Account Manager, Small Accounts (Spanish Market) at Factorial. Client trust, turned into results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* darqdis v3 — application edition · Cream base · Playfair + Archivo · olive accent · no oxblood */
+:root{
+  --cream:#FAFAF7; --cream2:#F0EDE6; --paper:#FFFFFF;
+  --ink:#111009; --inksoft:#3D3830; --espresso:#1A1714;
+  --olive:#6E6A4D; --sand:#C9BFAE; --line:#E4DFD4; --line2:#EFEBE2;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Archivo',system-ui,-apple-system,sans-serif;
+  --inset:clamp(22px,5vw,80px); --bandY:clamp(3.5rem,7vw,6.5rem);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+.inner{max-width:1240px;margin:0 auto;padding-inline:var(--inset);}
+.pend{background:var(--sand);color:var(--espresso);font-weight:600;padding:0 .3em;border-radius:3px;font-size:.88em;}
+.serif-it{font-family:var(--serif);font-style:italic;}
+a{color:inherit;}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;
+  padding:1rem var(--inset);background:rgba(250,250,247,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2);}
+.brand{font-family:var(--sans);font-weight:700;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink);}
+.brand .d{color:var(--olive);}
+.nav__links{display:flex;gap:clamp(1rem,2.2vw,2rem);list-style:none;align-items:center;}
+.nav__links a{font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:lowercase;text-decoration:none;color:var(--ink);}
+.nav__links a.cta{border:1.4px solid var(--ink);border-radius:100px;padding:.5rem 1rem;letter-spacing:.1em;text-transform:uppercase;font-size:.64rem;font-weight:600;}
+.nav__links a.cta:hover{background:var(--ink);color:var(--cream);}
+.nav__toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:.4rem;}
+.nav__toggle span{width:24px;height:1.5px;background:var(--ink);display:block;}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;color:var(--ink);background:transparent;padding:.95rem 1.7rem;
+  border:1.5px solid var(--ink);border-radius:100px;transition:all .35s var(--ease);cursor:pointer;}
+.btn .ar{transition:transform .35s var(--ease);}
+.btn:hover .ar{transform:translateX(4px);}
+.btn--solid{background:var(--ink);color:var(--cream);}
+.btn--solid:hover{background:var(--olive);border-color:var(--olive);}
+.btn--light{color:var(--cream);border-color:rgba(250,250,247,.5);}
+.btn--light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream);}
+
+/* labels */
+.kick{font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--olive);}
+.secnum{display:flex;align-items:baseline;gap:1rem;margin-bottom:clamp(1.8rem,3.5vw,2.8rem);}
+.secnum .n{font-weight:700;font-size:.72rem;color:var(--olive);letter-spacing:.1em;}
+.secnum h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.01em;}
+.secnum h2 em{font-style:italic;color:var(--olive);}
+.secnum .rule{flex:1 1 auto;height:1px;background:var(--line);align-self:center;}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line);}
+.heroGrid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:clamp(520px,78vh,780px);}
+.heroGrid__media{background:var(--cream2);position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.heroGrid__media img{height:100%;width:auto;max-width:none;object-fit:contain;object-position:bottom center;}
+.heroGrid__tag{position:absolute;top:1.2rem;left:1.2rem;font-size:.64rem;letter-spacing:.18em;text-transform:lowercase;
+  background:rgba(250,250,247,.72);padding:.4rem .75rem;border-radius:100px;backdrop-filter:blur(6px);}
+.heroGrid__panel{padding:clamp(2rem,4vw,3.6rem) var(--inset);display:flex;flex-direction:column;justify-content:center;gap:1.3rem;}
+.heroGrid__eyebrow{font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);}
+.heroGrid__title{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.0;letter-spacing:-.01em;}
+.heroGrid__title em{font-style:italic;color:var(--olive);}
+.heroGrid__lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.3vw,1.9rem);line-height:1.35;color:var(--inksoft);max-width:26ch;}
+.heroGrid__cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.4rem;}
+.heroGrid__note{font-size:.82rem;color:var(--inksoft);letter-spacing:.02em;}
+
+/* wordband */
+.wordband{background:var(--espresso);overflow:hidden;padding:clamp(1rem,2.2vw,1.8rem) 0;}
+.wordband span{display:block;text-align:center;font-family:var(--serif);font-weight:600;font-style:italic;
+  font-size:clamp(2rem,8vw,6rem);line-height:1;color:var(--cream);letter-spacing:-.01em;}
+.wordband span b{font-style:normal;font-weight:600;color:var(--sand);}
+
+/* why me */
+.why{padding:var(--bandY) 0;}
+.why__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.6rem);}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(1.5rem,2.4vw,2.1rem);display:flex;flex-direction:column;gap:.9rem;}
+.card .cn{font-weight:700;font-size:.7rem;letter-spacing:.1em;color:var(--olive);}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.12;}
+.card h3 em{font-style:italic;color:var(--olive);}
+.card p{font-size:.92rem;color:var(--inksoft);line-height:1.55;}
+.card .proof{margin-top:auto;padding-top:1rem;border-top:1px solid var(--line2);font-size:.8rem;color:var(--ink);font-weight:500;}
+.card .proof b{font-family:var(--serif);font-weight:600;color:var(--olive);font-size:1.05rem;}
+
+/* stat strip */
+.stats{background:var(--cream2);padding:clamp(2.2rem,4vw,3.4rem) 0;border-block:1px solid var(--line);}
+.stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem);}
+.stat .v{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1;}
+.stat .v em{font-style:italic;color:var(--olive);}
+.stat .k{font-size:.74rem;color:var(--inksoft);margin-top:.5rem;line-height:1.4;}
+
+/* work */
+.work{padding:var(--bandY) 0;}
+.work__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.9rem,1.8vw,1.4rem);}
+.wcell{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;color:var(--cream);background:var(--cream2);}
+.wcell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease);}
+.wcell:hover img{transform:scale(1.05);}
+.wcell::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,16,9,.78),rgba(17,16,9,.2) 45%,transparent);}
+.wcell__body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(1.1rem,2vw,1.7rem);}
+.wcell__name{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1;}
+.wcell__meta{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,250,247,.82);margin-top:.5rem;}
+.work__cap{font-size:.86rem;color:var(--inksoft);max-width:54ch;margin-top:1.6rem;}
+
+/* video */
+.video{background:var(--espresso);color:var(--cream);padding:var(--bandY) 0;}
+.video__grid{display:grid;grid-template-columns:1fr .78fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;}
+.video__eyebrow{font-weight:600;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--sand);margin-bottom:1rem;}
+.video__title{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;}
+.video__title em{font-style:italic;color:var(--sand);}
+.video__lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.6rem);color:rgba(250,250,247,.82);margin:1.2rem 0 1.4rem;max-width:32ch;}
+.video__note{font-size:.9rem;color:rgba(250,250,247,.6);max-width:40ch;margin-bottom:1.6rem;}
+.video__frame{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin-left:auto;border-radius:18px;
+  overflow:hidden;background:#0d0d0f;border:1px solid rgba(250,250,247,.14);box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.video__frame iframe{width:100%;height:100%;border:0;display:block;}
+
+/* download */
+.dl{padding:var(--bandY) 0;}
+.dl__box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(2rem,4vw,3rem);
+  display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;}
+.dl__box h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;max-width:18ch;}
+.dl__box h3 em{font-style:italic;color:var(--olive);}
+.dl__btns{display:flex;gap:.7rem;flex-wrap:wrap;}
+
+/* contact */
+.contact{padding:var(--bandY) 0;border-top:1px solid var(--line);}
+.contact__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:end;}
+.contact__title{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5vw,4rem);line-height:1;}
+.contact__title em{font-style:italic;color:var(--olive);}
+.contact__lead{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.5rem);color:var(--inksoft);margin-top:1rem;max-width:32ch;}
+.contact__row{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:1.05rem 0;
+  border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:color .3s var(--ease),padding-left .3s var(--ease);}
+.contact__row:last-child{border-bottom:1px solid var(--line);}
+.contact__row .k{font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--inksoft);}
+.contact__row .v{font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.45rem);}
+.contact__row:hover{color:var(--olive);padding-left:.4rem;}
+
+/* footer */
+.footer{background:var(--espresso);color:var(--cream);padding:var(--bandY) 0 2rem;}
+.footer__cta{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,4.6rem);line-height:1;margin-bottom:2rem;}
+.footer__cta em{font-style:italic;color:var(--sand);}
+.footer__base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;
+  border-top:1px solid rgba(250,250,247,.16);font-size:.72rem;color:rgba(250,250,247,.5);}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+
+@media (max-width:900px){
+  .heroGrid{grid-template-columns:1fr;}
+  .heroGrid__media{min-height:46vh;}
+  .why__grid{grid-template-columns:1fr;}
+  .stats__grid{grid-template-columns:1fr 1fr;}
+  .work__grid{grid-template-columns:1fr;}
+  .video__grid{grid-template-columns:1fr;gap:2.5rem;}
+  .video__frame{margin:0 auto;}
+  .contact__grid{grid-template-columns:1fr;gap:2rem;align-items:start;}
+  .nav__links{position:fixed;inset:0 0 0 auto;width:min(78vw,300px);background:var(--cream);flex-direction:column;
+    justify-content:center;align-items:flex-start;gap:1.4rem;padding:2rem;transform:translateX(100%);transition:transform .5s var(--ease);box-shadow:-20px 0 60px rgba(0,0,0,.15);}
+  .nav.open .nav__links{transform:none;}
+  .nav__toggle{display:flex;z-index:76;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">doménica<span class="d">.</span>arqdis</a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#why">why me</a></li>
+    <li><a href="#work">work</a></li>
+    <li><a href="#video">video</a></li>
+    <li><a href="#contact">contact</a></li>
+    <li><a href="CV_Domenica_Arias_Factorial.pdf" class="cta" target="_blank" rel="noopener">Download CV</a></li>
+  </ul>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="heroGrid">
+    <div class="heroGrid__media">
+      <span class="heroGrid__tag">@domenica.arqdis · bcn</span>
+      <img src="assets/figure.png" alt="Doménica Arias">
+    </div>
+    <div class="heroGrid__panel">
+      <p class="heroGrid__eyebrow">Application · Factorial</p>
+      <h1 class="heroGrid__title">Client trust,<br>turned into <em>results</em>.</h1>
+      <p class="heroGrid__lead">CX Account Manager, Small Accounts — for the Spanish market.</p>
+      <div class="heroGrid__cta">
+        <a href="CV_Domenica_Arias_Factorial.pdf" target="_blank" rel="noopener" class="btn btn--solid">Download CV <span class="ar">↓</span></a>
+        <a href="Carta_Factorial.pdf" target="_blank" rel="noopener" class="btn">Carta <span class="ar">↓</span></a>
+      </div>
+      <p class="heroGrid__note">Native Spanish · English C1 · Barcelona, on-site</p>
+    </div>
+  </div>
+</header>
+
+<div class="wordband" aria-hidden="true"><span>doménica <b>arias</b></span></div>
+
+<!-- WHY ME -->
+<section class="why" id="why">
+  <div class="inner">
+    <div class="secnum reveal"><span class="n">01</span><h2>Why me for <em>Factorial</em></h2><span class="rule"></span></div>
+    <div class="why__grid">
+      <div class="card reveal">
+        <span class="cn">Portfolio · upsell · retention</span>
+        <h3>I grow accounts and <em>keep them</em>.</h3>
+        <p>At darqdis I built a free-to-paid product ladder — a free 3D library feeding the paid ArquiLab course — offering the next step to people who already trust me, and running the funnel from acquisition to retention.</p>
+        <p class="proof"><b>40K+</b> &nbsp;community built and retained from zero</p>
+      </div>
+      <div class="card reveal">
+        <span class="cn">Learns product fast</span>
+        <h3>New tools, <em>in days</em>.</h3>
+        <p>I pick up products quickly and turn them into workflows: I learned the D5 render engine in under a month and built a Python + AI render pipeline at LUV Studio. ArquiLab is, itself, onboarding users onto a toolset.</p>
+        <p class="proof"><b>&lt; 1 month</b> &nbsp;to master a new engine, end-to-end</p>
+      </div>
+      <div class="card reveal">
+        <span class="cn">Client &amp; business sense</span>
+        <h3>I speak <em>business</em>, not just design.</h3>
+        <p>Six years owning client projects end-to-end — budgets, timelines, hard conversations — plus brand &amp; sales support for a B2B business. My ELISAVA MA in Design Management &amp; Entrepreneurship sharpened the commercial lens.</p>
+        <p class="proof"><b>MA · full scholarship</b> &nbsp;ELISAVA, Barcelona</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="inner stats__grid">
+    <div class="stat reveal"><div class="v">40K+</div><div class="k">Community built &amp; retained</div></div>
+    <div class="stat reveal"><div class="v">6+ <em>yrs</em></div><div class="k">Client projects, end-to-end</div></div>
+    <div class="stat reveal"><div class="v">5</div><div class="k">Design studios · 3 countries</div></div>
+    <div class="stat reveal"><div class="v">2</div><div class="k">Languages at work — ES native, EN C1</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="inner">
+    <div class="secnum reveal"><span class="n">02</span><h2>Work that proves <em>the point</em></h2><span class="rule"></span></div>
+    <div class="work__grid">
+      <a class="wcell reveal" href="https://darqdis.com/proyecto?p=roca-lisa" target="_blank" rel="noopener">
+        <img src="assets/p_rocalisa.jpg" alt="Roca Lisa, luxury villa interior, Ibiza">
+        <div class="wcell__body"><div class="wcell__name">Roca Lisa</div><div class="wcell__meta">Luxury residential · LUV Studio · Ibiza</div></div>
+      </a>
+      <a class="wcell reveal" href="https://darqdis.com/proyecto?p=diagonal-499" target="_blank" rel="noopener">
+        <img src="assets/p_diagonal.jpg" alt="Diagonal 499, quiet-luxury apartment, Barcelona">
+        <div class="wcell__body"><div class="wcell__name">Diagonal 499</div><div class="wcell__meta">Quiet luxury · Barcelona</div></div>
+      </a>
+      <a class="wcell reveal" href="https://darqdis.com" target="_blank" rel="noopener">
+        <img src="assets/p_sisters.jpg" alt="Sisters Kitchen, café brand-to-space">
+        <div class="wcell__body"><div class="wcell__name">Sisters Kitchen</div><div class="wcell__meta">Retail · brand → space · Quito</div></div>
+      </a>
+      <a class="wcell reveal" href="https://darqdis.com" target="_blank" rel="noopener">
+        <img src="assets/p_piza.jpg" alt="Piza, author pizzeria interior">
+        <div class="wcell__body"><div class="wcell__name">Piza</div><div class="wcell__meta">Retail · spatial storytelling · Quito</div></div>
+      </a>
+    </div>
+    <p class="work__cap">Every one of these started with a client brief and ended with a delivered, approved result — the same loop a CX Account Manager runs, minus the drywall.</p>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video" id="video">
+  <div class="inner video__grid">
+    <div class="reveal">
+      <p class="video__eyebrow">A minute with me</p>
+      <h2 class="video__title">Not a cover letter —<br>a short, honest <em>hello</em>.</h2>
+      <p class="video__lead">Sixty seconds so you can meet the person behind the CV.</p>
+      <p class="video__note">I'd rather you see how I communicate than read me describe it. This is the same warmth I bring to every client call.</p>
+      <a href="#contact" class="btn btn--light">Let's talk <span class="ar">→</span></a>
+    </div>
+    <div class="video__frame reveal">
+      <iframe src="https://www.youtube.com/embed/Sla5UYZE_q4" title="Doménica Arias — a minute with me" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="dl">
+  <div class="inner">
+    <div class="secnum reveal"><span class="n">03</span><h2>Take it <em>with you</em></h2><span class="rule"></span></div>
+    <div class="dl__box reveal">
+      <h3>CV and cover letter, ready to <em>share</em>.</h3>
+      <div class="dl__btns">
+        <a href="CV_Domenica_Arias_Factorial.pdf" target="_blank" rel="noopener" class="btn btn--solid">CV (English) <span class="ar">↓</span></a>
+        <a href="Carta_Factorial.pdf" target="_blank" rel="noopener" class="btn">Carta (Español) <span class="ar">↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="inner contact__grid">
+    <div class="reveal">
+      <p class="kick">04 · Contact</p>
+      <h2 class="contact__title">Let's <em>talk</em>.</h2>
+      <p class="contact__lead">I'd love to show you, on a call, how I turn relationships into results.</p>
+    </div>
+    <div class="reveal">
+      <a class="contact__row" href="mailto:domearias@hotmail.com"><span class="k">Email</span><span class="v">domearias@hotmail.com →</span></a>
+      <a class="contact__row" href="tel:+34653237082"><span class="k">Phone</span><span class="v">+34 653 237 082 →</span></a>
+      <a class="contact__row" href="https://www.linkedin.com/in/dom%C3%A9nica-arias-tutillo-3b9b981ab/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">in/doménica-arias →</span></a>
+      <a class="contact__row" href="https://darqdis.com" target="_blank" rel="noopener"><span class="k">Site</span><span class="v">darqdis.com →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="inner">
+    <h2 class="footer__cta">Let's build something worth <em>staying for</em>.</h2>
+    <div class="footer__base">
+      <span>© 2026 Doménica Arias · darqdis.com</span>
+      <span>Application · Factorial — CX Account Manager, Small Accounts (Spanish Market)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
+  t.addEventListener('click',function(){nav.classList.toggle('open');});
+  l.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open');});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');obs.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+})();
+</script>
+</body>
+</html>
