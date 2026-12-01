@@ -13,9 +13,9 @@ Hola, soy Doménica. No voy a leeros mi CV — prefiero contaros por qué encajo
 Lo que mejor hago es ganarme la confianza de un cliente y convertirla en resultados.
 
 **[0:10–0:30 · Prueba 1 · cartera / retención]**
-Construí *darqdis* desde cero: una comunidad de más de 40.000 personas que convertí en clientes
-con una escalera de producto —de una biblioteca gratuita a un curso de pago—, llevando yo todo el
-embudo, de la captación a la retención. Exactamente lo que hace un Account Manager.
+Construí *darqdis* desde cero: una comunidad de más de 40.000 personas que convertí en clientes,
+ofreciendo el siguiente paso a quien ya confía en mí y llevando yo todo el embudo, de la captación
+a la retención. Exactamente lo que hace un Account Manager.
 
 **[0:30–0:50 · Prueba 2 · aprender producto rápido + comunicación]**
 Aprendo producto muy rápido: en LUV Studio dominé un motor de render nuevo en menos de un mes y
@@ -36,8 +36,8 @@ Gracias por vuestro tiempo — hablamos pronto.
 ## Versión corta en inglés (≈45 s, por si la piden)
 
 Hi, I'm Doménica. The thing I do best is earn a client's trust and turn it into results.
-I built darqdis from zero — a 40K+ community I turned into customers with a free-to-paid ladder,
-running the whole funnel from acquisition to retention. I learn products fast: I mastered a new
+I built darqdis from zero — a 40K+ community I turned into customers, running the whole funnel from
+acquisition to retention. I learn products fast: I mastered a new
 render engine in under a month and built an AI-assisted pipeline at LUV Studio. And I've owned client
 projects end-to-end for six years, budgets and deadlines included. I'd love to show you, on a call,
 how I'd keep Factorial's clients coming back. Thank you.
