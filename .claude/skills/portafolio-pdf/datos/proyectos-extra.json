@@ -1,0 +1,141 @@
+{
+  "_nota": "Los proyectos se leen de proyecto.html (objeto DATA), así que un proyecto nuevo en la web aparece aquí solo. Este archivo solo añade etiquetas para elegir proyectos según la oferta, la frase corta en inglés, y proyectos que no están en DATA.",
+  "proyectos": {
+    "bisbe": {
+      "tags": [
+        "residential",
+        "family",
+        "luxury",
+        "3d"
+      ],
+      "lead_en": "A family home in Barcelona, full of light.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "park-turo": {
+      "tags": [
+        "residential",
+        "family",
+        "mediterranean",
+        "3d"
+      ],
+      "lead_en": "A hillside Barcelona flat wrapped in warm, natural light.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "roca-lisa": {
+      "tags": [
+        "residential",
+        "luxury",
+        "villa",
+        "hospitality-feel",
+        "3d"
+      ],
+      "lead_en": "An Ibiza villa that lives turned toward the outdoors.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "diagonal-499": {
+      "tags": [
+        "residential",
+        "luxury",
+        "quiet-luxury",
+        "3d"
+      ],
+      "lead_en": "Quiet luxury on Barcelona's Diagonal.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "maduixer-1": {
+      "tags": [
+        "residential",
+        "villa",
+        "outdoor",
+        "3d"
+      ],
+      "lead_en": "A single-family house that breathes the garden and pool.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "maduixer-2": {
+      "tags": [
+        "residential",
+        "villa",
+        "outdoor",
+        "3d"
+      ],
+      "lead_en": "A two-storey home of light, terraces and pool.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "platja-daro": {
+      "tags": [
+        "residential",
+        "renovation",
+        "3d"
+      ],
+      "lead_en": "A full renovation of a Costa Brava apartment.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "el-tarter": {
+      "tags": [
+        "residential",
+        "luxury",
+        "chalet",
+        "hospitality-feel",
+        "3d"
+      ],
+      "lead_en": "An Andorra chalet that embraces the mountain.",
+      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+    },
+    "sisters-kitchen": {
+      "tags": [
+        "retail",
+        "hospitality",
+        "f&b",
+        "brand",
+        "built"
+      ],
+      "lead_en": "Soul-warming comfort food, made spatial.",
+      "role_en": "Full design · Retail design"
+    },
+    "piza": {
+      "tags": [
+        "retail",
+        "hospitality",
+        "f&b",
+        "brand",
+        "built"
+      ],
+      "lead_en": "Author sourdough pizzas in a fast-casual setting.",
+      "role_en": "Full design · Retail design"
+    },
+    "holy-cow": {
+      "tags": [
+        "retail",
+        "concept-store",
+        "brand",
+        "built"
+      ],
+      "lead_en": "The creative ice creams.",
+      "role_en": "Retail design · Concept"
+    },
+    "apartamento-parisino": {
+      "tags": [
+        "residential",
+        "renovation",
+        "classic"
+      ],
+      "lead_en": "A classical Barcelona flat, reopened for modern living.",
+      "data": {
+        "name": "Apartamento <em>Parisino</em>",
+        "type": "Residencial · Reforma",
+        "typeEn": "Residential · Renovation",
+        "year": "",
+        "loc": "Barcelona, España",
+        "locShort": "Barcelona, ES",
+        "role": "Interiorismo · Reforma integral",
+        "hero": "reforma-bcn.jpg",
+        "gallery": [],
+        "conceptLead": "Un piso clásico de Barcelona, reabierto para vivir hoy.",
+        "conceptEs": "Reforma integral de un piso clásico de Barcelona, reabierto para la vida contemporánea en torno a una cocina de mármol.",
+        "conceptEn": "A full renovation of a classical Barcelona flat, reopened for contemporary living around a marble kitchen."
+      },
+      "role_en": "Interior design · Full renovation"
+    }
+  }
+}
