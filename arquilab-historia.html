@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLL4M44JNR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GLL4M44JNR');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArquiLab — Mi historia · Doménica Arias</title>
+<meta name="description" content="Cómo pasé de amanecerme ploteando láminas en AutoCAD a entregar proyectos en un fin de semana con SketchUp + Layout. Mi historia y el sistema que enseño en ArquiLab. Por Doménica Arias.">
+<meta property="og:title" content="ArquiLab — Mi historia">
+<meta property="og:description" content="De amanecerme armando láminas a presentar como un estudio europeo. Te cuento cómo, y cómo lo puedes aprender. Curso por Doménica Arias.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+  --bone:      #FAFAF7;
+  --beige:     #F0EDE6;
+  --espresso:  #1A1714;
+  --ink:       #111009;
+  --ink-soft:  #3D3830;
+  --olive:     #6E6A4D;
+  --oxblood:   #5C2E26;
+  --accent:    #6E6A4D;
+  --line:      rgba(17, 16, 9, 0.12);
+  --line-2:    rgba(17, 16, 9, 0.06);
+  --serif:     'Playfair Display', Georgia, serif;
+  --sans:      'Archivo', system-ui, sans-serif;
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+  --inset:     clamp(22px, 5vw, 80px);
+  --bandY:     clamp(4rem, 8vw, 6.5rem);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size: 106.25%; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bone);
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet { width: 100%; background: var(--bone); position: relative; overflow: hidden; }
+.grain {
+  position: absolute; inset: 0; z-index: 60; pointer-events: none;
+  opacity: 0.035; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ NAV ============ */
+.nav {
+  position: sticky; top: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.05rem var(--inset);
+  background: rgba(250,250,247,0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-2);
+}
+.nav__brand { font-family: var(--sans); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.01em; text-decoration: none; color: var(--ink); }
+.nav__brand .dot { color: var(--olive); }
+.nav__links { display: flex; gap: clamp(1.1rem, 2.4vw, 2.4rem); list-style: none; align-items: center; }
+.nav__links a {
+  font-family: var(--sans); font-size: 0.74rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  color: var(--ink); position: relative; padding: 0.3rem 0;
+}
+.nav__links a::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 0; height: 1px; background: var(--ink); transition: width 0.4s var(--ease); }
+.nav__links a:hover::after, .nav__links a.active::after { width: 100%; }
+.nav__links a.active { font-weight: 500; }
+.nav__right { display: flex; align-items: center; gap: 0.9rem; }
+.nav__toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; flex-direction: column; gap: 5px; }
+.nav__toggle span { display: block; width: 25px; height: 1.5px; background: var(--ink); transition: transform 0.4s var(--ease), opacity 0.3s; }
+.nav.open .nav__toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav.open .nav__toggle span:nth-child(2) { opacity: 0; }
+.nav.open .nav__toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--sans); font-weight: 500; font-size: 0.68rem;
+  letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
+  color: var(--bone); background: var(--oxblood);
+  border: 1.5px solid var(--oxblood); padding: 0.7rem 1.3rem;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.nav-cta:hover { background: var(--ink); border-color: var(--ink); }
+.nav-cta .arrow { transition: transform 0.4s var(--ease); }
+.nav-cta:hover .arrow { transform: translateX(4px); }
+@media (max-width: 720px) {
+  .nav__links {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(80vw, 320px);
+    background: var(--bone); flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1.6rem; padding: 2rem 2.2rem; transform: translateX(100%); transition: transform 0.55s var(--ease);
+    box-shadow: -20px 0 60px rgba(0,0,0,0.18); z-index: 75;
+  }
+  .nav.open .nav__links { transform: translateX(0); }
+  .nav__links a { font-size: 1rem; }
+  .nav__toggle { display: flex; z-index: 76; }
+}
+@media (max-width: 480px) { .nav-cta .arrow { display: none; } .nav-cta { padding: 0.6rem 0.9rem; } }
+
+/* ============ SCROLL REVEAL ============ */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* ============ HERO ============ */
+.al-hero {
+  padding: clamp(3rem, 6vw, 5rem) var(--inset) clamp(2.5rem, 5vw, 4rem);
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 4rem); align-items: center;
+}
+.al-hero__kicker {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--sans); font-size: 0.68rem;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.5rem;
+}
+.al-hero__kicker::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+.al-hero__title {
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, 5.6vw, 5rem);
+  font-weight: 500; line-height: 0.99;
+  color: var(--ink); letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.al-hero__title em { font-style: italic; font-weight: 400; color: var(--oxblood); }
+.al-hero__sub {
+  font-size: 1.05rem; color: var(--ink); line-height: 1.7;
+  margin-bottom: 2rem; max-width: 50ch;
+}
+.al-hero__sub strong { font-weight: 500; }
+.al-hero__ctas { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.al-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--sans); font-size: 0.72rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 1.05rem 1.8rem; text-decoration: none;
+  transition: all 0.4s var(--ease); cursor: pointer; border: 1px solid var(--ink);
+}
+.al-btn--solid { background: var(--oxblood); color: var(--bone); border-color: var(--oxblood); }
+.al-btn--solid:hover { background: var(--ink); border-color: var(--ink); gap: 0.9rem; }
+.al-btn--ghost { background: transparent; color: var(--ink); }
+.al-btn--ghost:hover { background: var(--ink); color: var(--bone); gap: 0.9rem; }
+.al-btn svg { transition: transform 0.4s var(--ease); }
+.al-hero__visual { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #E9E7E2; }
+.al-hero__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+/* ============ HISTORIA (beats) ============ */
+.st { padding: var(--bandY) var(--inset) clamp(2rem,4vw,3rem); background: var(--bone); }
+.st__intro { text-align: center; max-width: 60ch; margin: 0 auto clamp(3rem,6vw,5rem); }
+.st__intro-kicker { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); display: inline-block; margin-bottom: 1rem; }
+.st__intro h2 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+.st__intro h2 em { font-style: italic; color: var(--oxblood); }
+.st__beat {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(1.8rem, 5vw, 5rem); align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+.st__beat + .st__beat { margin-top: clamp(3.5rem, 8vw, 7rem); }
+.st__beat--flip .st__visual { order: 2; }
+.st__step {
+  font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--olive); display: inline-block; margin-bottom: 1.1rem;
+}
+.st__step b { color: var(--ink); font-weight: 500; }
+.st__h {
+  font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 1.3rem;
+}
+.st__h em { font-style: italic; color: var(--oxblood); }
+.st__p { font-size: 1rem; color: var(--ink-soft); line-height: 1.85; margin-bottom: 1rem; max-width: 48ch; }
+.st__p:last-child { margin-bottom: 0; }
+.st__p strong { color: var(--ink); font-weight: 500; }
+.st__visual { aspect-ratio: 4 / 5; overflow: hidden; background: #E9E7E2; border: 1px solid var(--line); }
+.st__visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+@media (max-width: 860px) {
+  .st__beat { grid-template-columns: 1fr; gap: 1.6rem; }
+  .st__beat--flip .st__visual { order: 0; }
+  .st__visual { order: -1; max-width: 460px; width: 100%; margin: 0 auto; }
+  .st__p { max-width: none; }
+}
+
+/* creds strip */
+.st__creds {
+  max-width: 1100px; margin: clamp(3rem,6vw,5rem) auto 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  border-top: 1px solid var(--line); padding-top: clamp(2rem,4vw,3rem);
+}
+.al-cred {
+  font-family: var(--sans); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink); border: 1px solid var(--line);
+  padding: 0.4rem 0.8rem;
+}
+
+/* ============ GIRO (pivot band) ============ */
+.st-turn {
+  padding: var(--bandY) var(--inset);
+  background: var(--espresso); color: var(--bone); text-align: center;
+}
+.st-turn__kicker { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); display: inline-block; margin-bottom: 1.3rem; }
+.st-turn__title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; max-width: 20ch; margin: 0 auto 1.3rem; }
+.st-turn__title em { font-style: italic; color: rgba(247,244,238,0.6); }
+.st-turn__sub { font-size: 1.05rem; color: rgba(247,244,238,0.74); max-width: 54ch; margin: 0 auto 2.3rem; line-height: 1.75; }
+.st-turn__cta {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  background: var(--oxblood); color: var(--bone); border: 1px solid var(--oxblood);
+  padding: 1.25rem 2.4rem; text-decoration: none; transition: all 0.4s var(--ease);
+}
+.st-turn__cta:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); gap: 1rem; }
+
+/* ============ MÉTODO 3D ============ */
+.al-method { background: var(--beige); padding: var(--bandY) var(--inset); }
+.al-method__head { text-align: center; max-width: 60ch; margin: 0 auto clamp(2.5rem, 5vw, 4rem); }
+.al-method__title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.02; color: var(--ink); margin: 1rem 0; }
+.al-method__title em { font-style: italic; color: var(--olive); }
+.al-method__sub { font-size: 1.05rem; color: var(--ink-soft); line-height: 1.7; }
+.al-method__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.2rem); max-width: 1040px; margin: 0 auto; }
+.al-method__step { background: rgba(250, 250, 247, 0.7); border: 1px solid var(--line); padding: clamp(1.6rem, 2.5vw, 2.2rem); }
+.al-method__num { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; color: var(--olive); }
+.al-method__step-title { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; color: var(--ink); margin: 0.6rem 0 0.9rem; }
+.al-method__step p { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.65; }
+.al-method__step p em { font-style: italic; color: var(--ink); font-weight: 500; }
+.al-method__foot { text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--ink-soft); max-width: 52ch; margin: clamp(2.5rem, 5vw, 4rem) auto 0; line-height: 1.5; }
+@media (max-width: 760px) { .al-method__grid { grid-template-columns: 1fr; } }
+
+/* ============ SOLUCIÓN / MÓDULOS ============ */
+.al-solution { padding: var(--bandY) var(--inset); background: var(--bone); }
+.al-solution__head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.al-solution__title { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; }
+.al-solution__title em { font-style: italic; font-weight: 400; color: var(--oxblood); }
+.al-solution__lead { font-size: 1rem; color: var(--ink-soft); line-height: 1.7; max-width: 50ch; }
+.al-modules { display: block; max-width: 820px; margin: 0 auto; border-top: 1px solid var(--line); }
+.al-mod { border-bottom: 1px solid var(--line); }
+.al-mod__head { width: 100%; display: flex; align-items: center; gap: 1.2rem; background: none; border: none; cursor: pointer; padding: 1.5rem 0.2rem; text-align: left; }
+.al-mod__num { font-family: var(--sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive); flex: none; width: 5.5rem; }
+.al-mod__title { font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 500; color: var(--ink); flex: 1; line-height: 1.1; }
+.al-mod__icon { position: relative; width: 16px; height: 16px; flex: none; }
+.al-mod__icon::before, .al-mod__icon::after { content: ''; position: absolute; background: var(--ink-soft); transition: transform 0.35s var(--ease); }
+.al-mod__icon::before { top: 7px; left: 0; width: 16px; height: 2px; }
+.al-mod__icon::after { top: 0; left: 7px; width: 2px; height: 16px; }
+.al-mod.open .al-mod__icon::after { transform: scaleY(0); }
+.al-mod__body { max-height: 0; overflow: hidden; transition: max-height 0.45s var(--ease); }
+.al-mod.open .al-mod__body { max-height: 340px; }
+.al-mod__body ul { list-style: none; padding: 0 0 1.6rem 5.5rem; margin: 0; }
+.al-mod__body li { position: relative; padding: 0.4rem 0 0.4rem 1.4rem; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.55; }
+.al-mod__body li::before { content: '—'; position: absolute; left: 0; color: var(--olive); }
+@media (max-width: 600px) { .al-mod__head { flex-wrap: wrap; gap: 0.3rem 1rem; } .al-mod__title { flex: 1 1 100%; order: 3; } .al-mod__body ul { padding-left: 0; } }
+
+/* ============ MOCKUPS ============ */
+.al-mockups { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.8rem, 1.6vw, 1.4rem); max-width: 1040px; margin: 0 auto; }
+.al-mockups__item { aspect-ratio: 4 / 3; overflow: hidden; background: #E9E7E2; border: 1px solid var(--line); }
+.al-mockups__item img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.7s var(--ease); }
+.al-mockups__item:hover img { transform: scale(1.03); }
+@media (max-width: 620px) { .al-mockups { grid-template-columns: 1fr; } }
+
+/* ============ SHOWCASE / AMBASSADOR ============ */
+.al-amb {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(247,244,238,0.22); background: rgba(247,244,238,0.04);
+  padding: clamp(1.6rem, 3vw, 2.5rem); margin-bottom: 1.5rem; align-items: center;
+}
+.al-amb__media { aspect-ratio: 16 / 11; overflow: hidden; }
+.al-amb__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-amb__badge { display: inline-block; font-family: var(--sans); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--espresso); background: var(--bone); padding: 0.45rem 0.9rem; margin-bottom: 1rem; }
+.al-amb__name { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; margin-bottom: 0.5rem; }
+.al-amb__project { font-size: 0.88rem; color: rgba(247,244,238,0.65); line-height: 1.6; margin-bottom: 0.9rem; }
+.al-amb__note { font-size: 0.92rem; color: rgba(247,244,238,0.8); line-height: 1.65; margin-bottom: 1.3rem; max-width: 48ch; }
+.al-amb__actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; margin-bottom: 1.4rem; }
+.al-amb__link { font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--bone); border-bottom: 1px solid rgba(247,244,238,0.4); padding-bottom: 0.25rem; transition: border-color 0.4s var(--ease); }
+.al-amb__link:hover { border-color: var(--bone); }
+.al-amb__cta { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--sans); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--bone); background: var(--oxblood); border: 1px solid var(--oxblood); padding: 1rem 1.8rem; transition: background 0.4s var(--ease), border-color 0.4s var(--ease); }
+.al-amb__cta:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.al-amb__legal { font-size: 0.7rem; color: rgba(247,244,238,0.45); letter-spacing: 0.06em; margin-top: 0.7rem; }
+.al-amb__legal b { color: rgba(247,244,238,0.75); font-weight: 500; letter-spacing: 0.1em; }
+@media (max-width: 860px) { .al-amb { grid-template-columns: 1fr; } }
+
+/* ============ TESTIMONIOS ============ */
+.al-testimonials { padding: var(--bandY) var(--inset); background: var(--beige); }
+.al-testimonials__head { text-align: center; margin-bottom: 3rem; }
+.al-testimonials__title { font-family: var(--serif); font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 500; line-height: 1.1; margin-bottom: 0.8rem; }
+.al-testimonials__title em { font-style: italic; font-weight: 400; }
+.al-testimonials__sub { font-size: 0.95rem; color: var(--ink-soft); max-width: 50ch; margin: 0 auto; }
+.al-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+.al-quote { border-left: 2px solid var(--accent); padding: 1.3rem 1.5rem; background: var(--bone); }
+.al-quote__text { font-family: var(--serif); font-size: 1.05rem; font-style: italic; color: var(--ink); line-height: 1.55; margin-bottom: 0.9rem; }
+.al-quote__author { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+@media (max-width: 860px) { .al-quotes { grid-template-columns: 1fr; } }
+
+/* ============ OFERTA ============ */
+.al-offer { padding: var(--bandY) var(--inset); background: var(--espresso); color: var(--bone); text-align: center; position: relative; }
+.al-offer__kicker { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; display: inline-block; }
+.al-offer__title { font-family: var(--serif); font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 500; line-height: 1.05; max-width: 18ch; margin: 0 auto 1.5rem; letter-spacing: -0.01em; }
+.al-offer__title em { font-style: italic; color: rgba(247,244,238,0.6); }
+.al-offer__sub { font-size: 1rem; color: rgba(247,244,238,0.72); max-width: 50ch; margin: 0 auto 2.5rem; line-height: 1.7; }
+.al-offer__includes { background: rgba(247,244,238,0.04); border: 1px solid rgba(247,244,238,0.12); padding: 2rem; margin: 0 auto 2.5rem; max-width: 600px; text-align: left; }
+.al-offer__includes-title { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; text-align: center; }
+.al-offer__list { list-style: none; padding: 0; }
+.al-offer__list li { padding: 0.7rem 0; padding-left: 1.6rem; border-bottom: 1px solid rgba(247,244,238,0.08); font-size: 0.92rem; line-height: 1.5; color: rgba(247,244,238,0.85); position: relative; }
+.al-offer__list li:last-child { border-bottom: none; }
+.al-offer__list li::before { content: '✓'; color: var(--accent); font-size: 0.85rem; position: absolute; left: 0; top: 0.85rem; font-weight: 500; }
+.al-offer__list li strong { color: var(--bone); font-weight: 500; }
+.al-offer__cta { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; background: var(--oxblood); color: var(--bone); border: 1px solid var(--oxblood); padding: 1.3rem 2.5rem; text-decoration: none; transition: all 0.4s var(--ease); }
+.al-offer__cta:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); gap: 1rem; }
+.al-offer__legal { font-family: var(--sans); font-size: 0.72rem; color: rgba(247,244,238,0.4); letter-spacing: 0.06em; margin-top: 1.5rem; }
+.al-offer__pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 700px; margin: 0 auto 2.5rem; text-align: left; }
+.al-offer__price-box { background: rgba(247,244,238,0.06); border: 1px solid rgba(247,244,238,0.12); padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.al-offer__price-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,244,238,0.5); margin-bottom: 0.6rem; }
+.al-offer__price { font-family: var(--serif); font-size: 3.2rem; font-weight: 500; color: var(--bone); line-height: 1; margin-bottom: 0.5rem; }
+.al-offer__currency { font-size: 1.2rem; font-weight: 400; color: rgba(247,244,238,0.5); }
+.al-offer__price-sub { font-size: 0.72rem; color: rgba(247,244,238,0.45); letter-spacing: 0.08em; }
+.al-offer__discount { background: rgba(110,106,77,0.15); border: 1px solid rgba(110,106,77,0.3); padding: 2rem; }
+.al-offer__discount-label { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; font-style: italic; color: var(--bone); margin-bottom: 0.8rem; }
+.al-offer__discount-text { font-size: 0.88rem; color: rgba(247,244,238,0.75); line-height: 1.6; margin-bottom: 1rem; }
+.al-offer__discount-text strong { color: var(--bone); font-weight: 500; }
+.al-offer__code { display: inline-block; background: rgba(247,244,238,0.1); border: 1px solid rgba(247,244,238,0.25); padding: 0.25rem 0.6rem; font-family: monospace; letter-spacing: 0.15em; font-size: 0.95rem; color: var(--bone); }
+.al-offer__discount-final { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--accent); margin-bottom: 0.6rem; }
+.al-offer__discount-final strong { color: var(--bone); }
+.al-offer__discount-warn { font-size: 0.72rem; color: rgba(247,244,238,0.45); font-style: italic; }
+@media (max-width: 700px) { .al-offer__pricing { grid-template-columns: 1fr; } }
+
+/* ============ MASTERCLASS ============ */
+.al-master { background: var(--beige); padding: var(--bandY) var(--inset); text-align: center; }
+.al-master__title { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.05; color: var(--ink); margin: 1rem auto; max-width: 22ch; }
+.al-master__title em { font-style: italic; color: var(--olive); }
+.al-master__sub { font-size: 1.02rem; color: var(--ink-soft); max-width: 58ch; margin: 0 auto 2rem; line-height: 1.7; }
+.al-master__cta { display: inline-flex; align-items: center; gap: 0.7rem; font-family: var(--sans); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); padding: 1.1rem 2rem; transition: background 0.4s var(--ease), color 0.4s var(--ease); }
+.al-master__cta:hover { background: var(--ink); color: var(--bone); }
+.al-master__play { font-size: 0.62rem; }
+
+/* ============ FAQ ============ */
+.al-faq { padding: var(--bandY) var(--inset); background: var(--bone); }
+.al-faq__head { text-align: center; margin-bottom: 3rem; }
+.al-faq__title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; }
+.al-faq__title em { font-style: italic; font-weight: 400; color: var(--oxblood); }
+.al-faq__list { max-width: 800px; margin: 0 auto; }
+.al-faq__item { border-bottom: 1px solid var(--line); padding: 1.4rem 0; }
+.al-faq__q { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); margin-bottom: 0.6rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.al-faq__q::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--accent); transition: transform 0.3s var(--ease); flex-shrink: 0; }
+.al-faq__item.open .al-faq__q::after { transform: rotate(45deg); }
+.al-faq__a { font-family: var(--sans); font-size: 0.92rem; color: var(--ink-soft); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
+.al-faq__item.open .al-faq__a { max-height: 500px; padding-top: 0.5rem; }
+
+/* ============ FOOTER ============ */
+.al-footer { padding: 3rem var(--inset); background: var(--bone); border-top: 1px solid var(--line); text-align: center; }
+.al-footer p { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-soft); margin-bottom: 0.4rem; }
+.al-footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ============ STICKY CTA ============ */
+.al-sticky-cta { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; text-align: center; padding: 1rem; font-family: var(--sans); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.04em; text-decoration: none; color: var(--bone); background: var(--oxblood); box-shadow: 0 -4px 20px rgba(0,0,0,0.2); }
+@media (max-width: 720px) { .al-sticky-cta { display: block; } body { padding-bottom: 3.6rem; } }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.al-hero__kicker, .al-hero__title, .al-hero__sub, .al-hero__ctas, .al-hero__visual { animation: fadeUp 1s var(--ease) both; }
+.al-hero__kicker { animation-delay: 0.05s; }
+.al-hero__title { animation-delay: 0.15s; }
+.al-hero__sub { animation-delay: 0.3s; }
+.al-hero__ctas { animation-delay: 0.45s; }
+.al-hero__visual { animation-delay: 0.2s; }
+
+@media (max-width: 980px) {
+  .al-hero { grid-template-columns: 1fr; }
+  .al-hero__visual { max-width: 460px; margin: 0 auto; width: 100%; }
+  .al-solution__head { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .al-hero__title { font-size: 2.5rem; } }
+</style>
+</head>
+
+<body>
+
+<div class="sheet">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav" id="nav">
+    <a href="/" class="nav__brand" aria-label="Doménica Arias — inicio">doménica<span class="dot">.</span>arqdis</a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="/arquilab" class="active">ArquiLab</a></li>
+      <li><a href="/proyectos">Proyectos</a></li>
+      <li><a href="/biblioteca">Biblioteca</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+    <div class="nav__right">
+      <a href="https://pay.hotmart.com/L102711072Y?off=q5ahpkm3" target="_blank" rel="noopener" class="nav-cta">Inscríbete <span class="arrow">→</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="al-hero">
+    <div>
+      <span class="al-hero__kicker">Mi historia · ArquiLab</span>
+      <h1 class="al-hero__title">Entrego en un <em>fin de semana</em> lo que antes me tomaba tres semanas.</h1>
+      <p class="al-hero__sub">
+        Y no es talento. Es un sistema. Déjame contarte cómo pasé de amanecerme ploteando láminas —sin energía para lo único que amo, <strong>diseñar</strong>— a presentar proyectos como un estudio europeo. Solo con SketchUp&nbsp;+&nbsp;Layout.
+      </p>
+      <div class="al-hero__ctas">
+        <a href="https://pay.hotmart.com/L102711072Y?off=q5ahpkm3" target="_blank" rel="noopener" class="al-btn al-btn--solid">
+          Quiero el sistema
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#historia" class="al-btn al-btn--ghost">Primero, mi historia</a>
+      </div>
+    </div>
+    <div class="al-hero__visual">
+      <img src="/03.png" alt="Presentación de arquitectura hecha en SketchUp + Layout — render y plano técnico" loading="eager">
+    </div>
+  </section>
+
+  <!-- ============ HISTORIA ============ -->
+  <section class="st" id="historia">
+    <div class="st__intro reveal">
+      <span class="st__intro-kicker">— Cómo llegué hasta aquí</span>
+      <h2>Hace unos años, esta misma pantalla me tenía <em>agotada</em>. Te cuento qué cambió.</h2>
+    </div>
+
+    <!-- Beat 01 -->
+    <div class="st__beat reveal">
+      <div>
+        <span class="st__step"><b>01</b> &nbsp;·&nbsp; El antes</span>
+        <h3 class="st__h">La arquitectura me <em>encantaba</em>… menos las entregas.</h3>
+        <p class="st__p">Me amanecía ploteando lámina por lámina para entregar al mediodía. Saltaba entre AutoCAD, Illustrator, Canva e iLovePDF para armar una sola presentación. Cambiaba una medida y me tocaba actualizar doce láminas a mano, una por una.</p>
+        <p class="st__p">Dejé el gym. Dejé el cine. Veía menos a mi familia. Y lo peor: llegaba al proyecto <strong>sin energía para lo único que de verdad importa — diseñar.</strong></p>
+      </div>
+      <div class="st__visual"><img src="/02.png" alt="Láminas técnicas armadas lámina por lámina" loading="lazy"></div>
+    </div>
+
+    <!-- Beat 02 -->
+    <div class="st__beat st__beat--flip reveal">
+      <div class="st__visual"><img src="/portrait-transparente.png" alt="Doménica Arias" loading="lazy"></div>
+      <div>
+        <span class="st__step"><b>02</b> &nbsp;·&nbsp; El quiebre</span>
+        <h3 class="st__h">Una madrugada me pregunté: <em>¿esto es todo?</em></h3>
+        <p class="st__p">De noche, frente a la pantalla, con los ojos cerrándose y una entrega aún sin terminar, caí en cuenta de algo: no era falta de talento ni de ganas. Era el método. Estaba trabajando tres veces más duro de lo necesario.</p>
+        <p class="st__p">Así que dejé de resignarme y me obsesioné con encontrar otra forma de hacerlo. Una que me devolviera el tiempo — y las ganas.</p>
+      </div>
+    </div>
+
+    <!-- Beat 03 -->
+    <div class="st__beat reveal">
+      <div>
+        <span class="st__step"><b>03</b> &nbsp;·&nbsp; El descubrimiento</span>
+        <h3 class="st__h">Resulta que todo cabía en <em>dos programas</em>.</h3>
+        <p class="st__p">Aprendí este proceso donde se aprende de verdad: en oficinas reales de diseño interior y retail, en Quito y en España. Y ahí entendí que lo que me tomaba semanas en AutoCAD podía resolverlo en días con <strong>SketchUp&nbsp;+&nbsp;Layout.</strong></p>
+        <p class="st__p">Construí mi propio flujo de principio a fin y lo ordené en un sistema de tres pasos — Definir, Diseñar, Detallar. Lo llamo <strong>La Metodología 3D.</strong></p>
+      </div>
+      <div class="st__visual"><img src="/00.png" alt="Presentación profesional hecha en SketchUp + Layout" loading="lazy"></div>
+    </div>
+
+    <!-- Beat 04 -->
+    <div class="st__beat st__beat--flip reveal">
+      <div class="st__visual"><img src="/01.png" alt="Presentación arquitectónica con identidad visual" loading="lazy"></div>
+      <div>
+        <span class="st__step"><b>04</b> &nbsp;·&nbsp; El después</span>
+        <h3 class="st__h">Hoy entrego en un finde, y <em>vivo de esto</em>.</h3>
+        <p class="st__p">Ese flujo me dejó entregar en un fin de semana lo que antes me tomaba tres semanas, llevar <strong>dos sueldos al mes</strong> y manejar mis proyectos en Ecuador desde Barcelona, donde hoy estudio una maestría en Elisava con beca completa.</p>
+        <p class="st__p">Empecé a compartirlo en Instagram y, de pronto, eran más de 40,000 personas pidiéndome el mismo curso una y otra vez. Así nació <strong>ArquiLab.</strong></p>
+      </div>
+    </div>
+
+    <div class="st__creds reveal">
+      <span class="al-cred">Elisava Barcelona</span>
+      <span class="al-cred">Retail Designer</span>
+      <span class="al-cred">@domenica.arqdis · 40K+</span>
+      <span class="al-cred">UIO / BCN</span>
+    </div>
+  </section>
+
+  <!-- ============ GIRO ============ -->
+  <section class="st-turn">
+    <span class="st-turn__kicker reveal">— Y si estás leyendo esto…</span>
+    <h2 class="st-turn__title reveal">Si te reconociste en mi historia, <em>esto es para ti</em>.</h2>
+    <p class="st-turn__sub reveal">No tienes que amanecerte otra vez. No tienes que saltar entre cinco programas para una sola entrega. El mismo sistema que me devolvió el tiempo es el que enseño, paso a paso, en ArquiLab.</p>
+    <a href="https://pay.hotmart.com/L102711072Y?off=q5ahpkm3" target="_blank" rel="noopener" class="st-turn__cta reveal">
+      Quiero aprender el sistema
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ MÉTODO 3D ============ -->
+  <section class="al-method">
+    <div class="al-method__head reveal">
+      <span class="al-hero__kicker" style="color:var(--olive);">— El sistema que enseño</span>
+      <h2 class="al-method__title">La Metodología <em>3D</em>.</h2>
+      <p class="al-method__sub">No es un truco de software. Es el sistema para llevar cualquier proyecto de la idea a los planos ejecutivos — sin caos, sin rehacer, sin quemarte. Tres pasos, un solo flujo en SketchUp&nbsp;+&nbsp;Layout.</p>
+    </div>
+    <div class="al-method__grid">
+      <div class="al-method__step reveal">
+        <span class="al-method__num">01</span>
+        <h3 class="al-method__step-title">Definir</h3>
+        <p>Brief con el cliente: objetivo, gustos, presupuesto. Defines el concepto <em>antes</em> de dibujar una sola línea. Primer checkpoint — el cliente ya es parte del proyecto.</p>
+      </div>
+      <div class="al-method__step reveal">
+        <span class="al-method__num">02</span>
+        <h3 class="al-method__step-title">Diseñar</h3>
+        <p>Distribución funcional en blanco y negro, luego el modelo 3D con materiales y renders. El cliente aprueba <em>antes</em> de que detalles nada. Cero cambios que duelen.</p>
+      </div>
+      <div class="al-method__step reveal">
+        <span class="al-method__num">03</span>
+        <h3 class="al-method__step-title">Detallar</h3>
+        <p>Planos ejecutivos, mobiliario, instalaciones — el manual de diseño completo, listo para construir. Todo en Layout, todo con tu identidad visual.</p>
+      </div>
+    </div>
+    <p class="al-method__foot reveal">El mismo sistema con el que manejo mis proyectos en Ecuador desde Barcelona — solo con Layout.</p>
+  </section>
+
+  <!-- ============ QUÉ ES / MÓDULOS ============ -->
+  <section class="al-solution" id="que-es">
+    <div class="al-solution__head reveal">
+      <h2 class="al-solution__title">ArquiLab —<br>el curso que ojalá<br>hubiera tenido <em>en la U</em>.</h2>
+      <p class="al-solution__lead">
+        4 módulos que te dan la Metodología 3D en la práctica — de cero a un manual de diseño completo en SketchUp&nbsp;+&nbsp;Layout. Un curso online, a tu ritmo y con acceso de por vida. Sin trucos, sin atajos confusos. Solo el flujo real que uso yo en proyectos reales.
+      </p>
+    </div>
+
+    <div class="al-modules reveal">
+      <div class="al-mod open">
+        <button class="al-mod__head" aria-expanded="true">
+          <span class="al-mod__num">Módulo 01</span>
+          <span class="al-mod__title">Fundamentos de Layout</span>
+          <span class="al-mod__icon" aria-hidden="true"></span>
+        </button>
+        <div class="al-mod__body"><ul>
+          <li>Crea tu archivo: orientación, tamaño y unidades.</li>
+          <li>Herramientas base: textos, formas, cotas y flechas.</li>
+          <li>Importa imágenes, logos y crea máscaras de recorte.</li>
+          <li>Conecta Layout con SketchUp: escalas, vistas y estilos.</li>
+          <li>Trucos: layers, textos automáticos, tags y scrapbooks.</li>
+        </ul></div>
+      </div>
+      <div class="al-mod">
+        <button class="al-mod__head" aria-expanded="false">
+          <span class="al-mod__num">Módulo 02</span>
+          <span class="al-mod__title">De SketchUp a Layout: tu 3D listo</span>
+          <span class="al-mod__icon" aria-hidden="true"></span>
+        </button>
+        <div class="al-mod__body"><ul>
+          <li>Optimiza tu modelo 3D con grupos y etiquetas.</li>
+          <li>Configura los estilos para presentaciones impactantes.</li>
+          <li>Crea escenas: alzados, cortes, plantas, axonometrías y perspectivas.</li>
+        </ul></div>
+      </div>
+      <div class="al-mod">
+        <button class="al-mod__head" aria-expanded="false">
+          <span class="al-mod__num">Módulo 03</span>
+          <span class="al-mod__title">Una presentación completa</span>
+          <span class="al-mod__icon" aria-hidden="true"></span>
+        </button>
+        <div class="al-mod__body"><ul>
+          <li>Planos estéticos con tu identidad visual — ese look editorial europeo.</li>
+          <li>Planos técnicos y de detalle, claros y profesionales.</li>
+          <li>Cambias el modelo una vez y todas las láminas se actualizan solas.</li>
+        </ul></div>
+      </div>
+      <div class="al-mod">
+        <button class="al-mod__head" aria-expanded="false">
+          <span class="al-mod__num">Módulo 04</span>
+          <span class="al-mod__title">Challenge: tu Passion Project</span>
+          <span class="al-mod__icon" aria-hidden="true"></span>
+        </button>
+        <div class="al-mod__body"><ul>
+          <li>Aplicas la Metodología 3D en un proyecto completo, de principio a fin.</li>
+          <li>Sales con una presentación lista para portafolio — la que te abre puertas.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LO QUE VAS A CREAR ============ -->
+  <section style="padding: var(--bandY) var(--inset); background: var(--bone);">
+    <div class="reveal" style="text-align: center; margin-bottom: 2.5rem;">
+      <span style="font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);">— Esto es lo que vas a crear</span>
+      <h2 style="font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 500; line-height: 1.1; margin-top: 0.8rem;">
+        Así se ven los proyectos del <em style="font-style:italic; font-weight:400; color:var(--ink-soft);">ArquiLab</em>.
+      </h2>
+      <p style="font-size: 0.95rem; color: var(--ink-soft); max-width: 50ch; margin: 0.8rem auto 0;">
+        Presentaciones profesionales, planos técnicos con identidad visual — todo hecho en SketchUp + Layout. Sin Photoshop. Sin Canva.
+      </p>
+    </div>
+    <div class="al-mockups reveal">
+      <div class="al-mockups__item"><img src="/00.png" alt="Presentación Layout — moodboard y portada del proyecto" loading="lazy"></div>
+      <div class="al-mockups__item"><img src="/01.png" alt="Presentación Layout — render de retail y bio" loading="lazy"></div>
+      <div class="al-mockups__item"><img src="/02.png" alt="Presentación Layout — planta de circulación y axonometría" loading="lazy"></div>
+      <div class="al-mockups__item"><img src="/04.png" alt="Presentación Layout — concepto y planos técnicos" loading="lazy"></div>
+    </div>
+    <p class="reveal" style="text-align: center; font-size: 0.8rem; color: var(--ink-soft); margin-top: 1.6rem; font-style: italic;">
+      Mi Passion Project, creado 100% en SketchUp + Layout — el mismo flujo que aprendes en ArquiLab.
+    </p>
+  </section>
+
+  <!-- ============ SHOWCASE ============ -->
+  <section class="al-showcase" style="padding: var(--bandY) var(--inset); background: var(--espresso); color: var(--bone);">
+    <div class="reveal" style="text-align: center; margin-bottom: 3rem;">
+      <span class="al-hero__kicker" style="color: rgba(247,244,238,0.5);">— Resultados reales de alumnas ArquiLab</span>
+      <h2 style="font-family: var(--serif); font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 500; line-height: 1.1; margin-top: 0.8rem;">
+        Así presentan <em style="font-style:italic; font-weight:400; color:rgba(247,244,238,0.6);">después de ArquiLab</em>.
+      </h2>
+      <p style="font-size: 1rem; color: rgba(247,244,238,0.6); max-width: 50ch; margin: 1rem auto 0;">
+        Estos son Passion Projects reales de alumnas que terminaron el curso. Sus presentaciones hablan por sí solas.
+      </p>
+    </div>
+
+    <div class="al-amb reveal">
+      <div class="al-amb__media">
+        <img src="MOCKUP_GABY.png" alt="Cocina Pacífico — Passion Project de la Arq. Gabriela Calvera, hecho en Layout">
+      </div>
+      <div class="al-amb__body">
+        <span class="al-amb__badge">★ ArquiLab Ambassador</span>
+        <h3 class="al-amb__name">Arq. Gabriela Calvera</h3>
+        <p class="al-amb__project">Cocina Pacífico — diseño interior + retail gastronómico. Planos técnicos, moodboard, renders y planos de ejecución. Todo en Layout.</p>
+        <p class="al-amb__note">¿Dudas de si esto es real? Mira su proyecto completo, página por página. Y si quieres saber cómo fue estudiar en ArquiLab, encuentra su página y sus proyectos en Instagram — pregúntale lo que quieras.</p>
+        <div class="al-amb__actions">
+          <a href="https://drive.google.com/file/d/1BzwWLFsGThelwfVi9QvoANHvtUXBWf3E/view" target="_blank" rel="noopener" class="al-amb__link">Ver su proyecto completo (PDF) ↗</a>
+          <a href="https://www.instagram.com/gabriela.calvera.arq/" target="_blank" rel="noopener" class="al-amb__link">@gabriela.calvera.arq ↗</a>
+        </div>
+        <a href="https://pay.hotmart.com/L102711072Y?off=q5ahpkm3&coupon=GABYARQUILAB" target="_blank" rel="noopener" class="al-amb__cta">Inscríbete con su código — 10% off <span aria-hidden="true">→</span></a>
+        <p class="al-amb__legal">Código <b>GABYARQUILAB</b> aplicado al checkout · 10% de descuento</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <div style="border: 1px solid rgba(247,244,238,0.12); padding: 1.6rem;">
+        <div style="aspect-ratio: 16/10; overflow:hidden; margin-bottom: 1.2rem;">
+          <img src="MOCKUP_NAYELI.png" alt="NM Design Studio — Arq. Nagely Miño — ArquiLab" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <h3 style="font-family: var(--serif); font-size: 1.3rem; font-weight: 500; margin-bottom: 0.4rem;">NM Design Studio</h3>
+        <p style="font-size: 0.82rem; color: rgba(247,244,238,0.6); margin-bottom: 0.6rem;">Passion Project completo: concepto, moodboard, plano técnico, materialidad, axonometría, renders y presupuesto. Nivel estudio profesional.</p>
+        <p style="font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);">Arq. Nagely Miño · NM Design Studio</p>
+      </div>
+      <div style="border: 1px solid rgba(247,244,238,0.12); padding: 1.6rem; display:flex; flex-direction:column; justify-content:center; text-align:center;">
+        <p style="font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.45; color: rgba(247,244,238,0.85); max-width: 30ch; margin: 0 auto 1rem;">"Tu Passion Project puede ser el siguiente en esta pared."</p>
+        <p style="font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,238,0.5);">— Doménica</p>
+      </div>
+    </div>
+
+    <p class="reveal" style="text-align: center; font-size: 0.82rem; color: rgba(247,244,238,0.45); margin-top: 2rem; font-style: italic;">
+      + Carelis Granizo · Katherine Pasquel · Sofía Tapia · Valeria Ceballos · Jannet Flores · Fernanda Sánchez · Anahí Gallardo — y contando.
+    </p>
+  </section>
+
+  <!-- ============ TESTIMONIOS ============ -->
+  <section class="al-testimonials">
+    <div class="al-testimonials__head reveal">
+      <h2 class="al-testimonials__title">Lo que dice <em>la comunidad</em>.</h2>
+      <p class="al-testimonials__sub">Mensajes reales de alumnas del curso, clientes y mi comunidad. Nombres reservados por privacidad.</p>
+    </div>
+    <div class="al-quotes">
+      <div class="al-quote reveal">
+        <p class="al-quote__text">"Gracias por tus consejitos, arqui, eres increíble. Tomaré la decisión de estudiar la carrera sin duda alguna. Eres una inspiración para quienes queremos seguir arquitectura."</p>
+        <p class="al-quote__author">— Futura estudiante de arquitectura</p>
+      </div>
+      <div class="al-quote reveal">
+        <p class="al-quote__text">"Incluso para nosotros como arquis este tipo de planos puede resultar confuso y no hay una lectura clara. Gracias por compartirnos lo que has aprendido, Dome."</p>
+        <p class="al-quote__author">— Arquitecto en ejercicio</p>
+      </div>
+      <div class="al-quote reveal">
+        <p class="al-quote__text">"Apenas te sigo hace poquito — muchas gracias por todas tus recomendaciones. Hay personas a las cuales todos tus recursos nos son súper útiles."</p>
+        <p class="al-quote__author">— Arqui de la comunidad</p>
+      </div>
+      <div class="al-quote reveal">
+        <p class="al-quote__text">"Te sigo hace ya un tiempo y de verdad tu contenido me ha ayudado muchísimo y me inspira. ¡Te admiro!"</p>
+        <p class="al-quote__author">— Arquitecta de la comunidad</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFERTA ============ -->
+  <section class="al-offer">
+    <span class="al-offer__kicker reveal">— Tu turno</span>
+    <h2 class="al-offer__title reveal">Recupera tu tiempo.<br>Cobra <em>lo que vales</em>.</h2>
+    <p class="al-offer__sub reveal">
+      ArquiLab no es solo un curso de Layout. Es el sistema que te devuelve tus noches, hace que tus proyectos cierren más rápido y convierte tu arquitectura en un negocio que sí te da.
+    </p>
+
+    <div class="al-offer__includes reveal">
+      <p class="al-offer__includes-title">— Qué incluye tu inscripción</p>
+      <ul class="al-offer__list">
+        <li><strong>4 módulos completos</strong> — Fundamentos, SketchUp avanzado, Planos profesionales, Passion Project</li>
+        <li><strong>Acceso de por vida</strong> — Estudia a tu ritmo, vuelve cuando quieras</li>
+        <li><strong>Plantillas y scrapbooks descargables</strong> — Empieza con base, no desde cero</li>
+        <li><strong>Actualizaciones permanentes</strong> — Cuando añado contenido, lo tienes gratis</li>
+        <li><strong>Comunidad de arquis</strong> — Próximamente para miembros ArquiLab</li>
+        <li><strong>Pago seguro vía Hotmart</strong> — Garantía de 7 días sin preguntas</li>
+      </ul>
+    </div>
+
+    <div class="al-offer__pricing reveal">
+      <div class="al-offer__price-box">
+        <p class="al-offer__price-label">Precio del curso</p>
+        <p class="al-offer__price">$180 <span class="al-offer__currency">USD</span></p>
+        <p class="al-offer__price-sub">Pago único · acceso de por vida</p>
+      </div>
+      <div class="al-offer__discount">
+        <p class="al-offer__discount-label">Pero si llegaste hasta aquí es por algo.</p>
+        <p class="al-offer__discount-text">Usa el código <strong class="al-offer__code">HELLOARQUI</strong> en el checkout y obtén un <strong>10% de descuento</strong> — exclusivo para quienes leyeron mi historia completa.</p>
+        <p class="al-offer__discount-final">Tu precio final: <strong>$162 USD</strong></p>
+        <p class="al-offer__discount-warn">⏳ Este código puede expirar en cualquier momento.</p>
+      </div>
+    </div>
+
+    <a href="https://pay.hotmart.com/L102711072Y?off=q5ahpkm3" target="_blank" rel="noopener" class="al-offer__cta reveal">
+      Sí, quiero inscribirme ahora
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="al-offer__legal">Pago único · Acceso de por vida · Garantía Hotmart</p>
+  </section>
+
+  <!-- ============ MASTERCLASS GRATIS ============ -->
+  <section class="al-master">
+    <span class="al-hero__kicker reveal" style="color:var(--olive);">— ¿Aún lo dudas?</span>
+    <h2 class="al-master__title reveal">No creas en mi palabra.<br><em>Cree en la masterclass.</em></h2>
+    <p class="al-master__sub reveal">Grabé una clase completa —y es gratis— donde te muestro cómo pasé de amanecerme ploteando en AutoCAD a entregar proyectos en un fin de semana. La Metodología 3D en vivo, con ejemplos reales y mi historia completa. Mírala, y decide por ti misma si ArquiLab es para ti.</p>
+    <a href="https://www.youtube.com/watch?v=PFnLW7rxm_g" target="_blank" rel="noopener" class="al-master__cta reveal">
+      <span class="al-master__play" aria-hidden="true">▶</span> Ver la masterclass gratis
+    </a>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="al-faq">
+    <div class="al-faq__head reveal">
+      <h2 class="al-faq__title">Preguntas <em>frecuentes</em></h2>
+    </div>
+    <div class="al-faq__list">
+      <div class="al-faq__item">
+        <h3 class="al-faq__q">¿Necesito experiencia previa con SketchUp o Layout?</h3>
+        <div class="al-faq__a">Se recomienda tener una noción básica de SketchUp — pero no es un requisito bloqueante. He tenido estudiantes que empezaron sin saber nada y terminaron el curso con presentaciones de nivel profesional. Lo que importa es las ganas de aprender y tiempo para practicar.</div>
+      </div>
+      <div class="al-faq__item">
+        <h3 class="al-faq__q">¿Cuánto tiempo me toma completarlo?</h3>
+        <div class="al-faq__a">El ritmo lo pones tú. La mayoría termina los 4 módulos en 3–4 semanas estudiando 2–3 horas por semana. Como tienes acceso de por vida, no hay presión.</div>
+      </div>
+      <div class="al-faq__item">
+        <h3 class="al-faq__q">¿Funciona si soy estudiante de arquitectura?</h3>
+        <div class="al-faq__a">Especialmente si eres estudiante. ArquiLab te da años de ventaja sobre tus compañeros — el día que tu portafolio se vea como el de un estudio europeo, las puertas se abren solas. Muchos de mis alumnos consiguieron su primer trabajo gracias a cómo presentaban sus proyectos después del curso.</div>
+      </div>
+      <div class="al-faq__item">
+        <h3 class="al-faq__q">¿Y si ya soy arquitecto/a en ejercicio profesional?</h3>
+        <div class="al-faq__a">ArquiLab es especialmente potente para quienes trabajan en diseño de interiores y espacios comerciales. Si ya tienes proyectos reales con clientes, este flujo te va a ahorrar horas por proyecto y tus propuestas van a cerrar mucho más rápido. Igualmente vale para arquitectura residencial y cualquier proyecto que necesite una presentación que convenza.</div>
+      </div>
+      <div class="al-faq__item">
+        <h3 class="al-faq__q">¿Hay garantía de devolución?</h3>
+        <div class="al-faq__a">Sí. Hotmart te da 7 días de garantía sin preguntas. Si entras al curso y no es lo que esperabas, devolución completa.</div>
+      </div>
+      <div class="al-faq__item">
+        <h3 class="al-faq__q">¿En qué idioma están las clases?</h3>
+        <div class="al-faq__a">Todo en español, con un acento ecuatoriano clarito. Materiales descargables también en español.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="al-footer">
+    <p>© 2026 Doménica Arias · ArquiLab Layout Pro</p>
+    <p><a href="/">← Volver a darqdis.com</a> &nbsp;·&nbsp; <a href="mailto:domearias@hotmail.com">domearias@hotmail.com</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/domenica.arqdis/" target="_blank" rel="noopener">@domenica.arqdis</a></p>
+  </footer>
+
+  <!-- ============ MOBILE STICKY CTA ============ -->
+  <a href="https://pay.hotmart.com/L102711072Y?off=q5ahpkm3" target="_blank" rel="noopener" class="al-sticky-cta">Inscríbete ahora →</a>
+
+</div>
+
+<script>
+// Menú móvil
+(function () {
+  var nav = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+})();
+
+// Módulos accordion
+document.querySelectorAll('.al-mod__head').forEach(head => {
+  head.addEventListener('click', () => {
+    const mod = head.parentElement;
+    const open = mod.classList.toggle('open');
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.al-faq__item').forEach(item => {
+  item.querySelector('.al-faq__q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.al-faq__item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Scroll reveal
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || !els.length) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
