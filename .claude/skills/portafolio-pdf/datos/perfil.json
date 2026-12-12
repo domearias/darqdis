@@ -2,7 +2,10 @@
   "_nota": "Fuente de verdad del CV para el portafolio PDF. Sacado de application/index.html. Si cambia el CV, cámbialo aquí (y en la web).",
   "nombre": "Doménica Arias",
   "wordmark": "doménica.arqdis",
-  "titulo": { "en": "Architect & Interior Designer", "es": "Arquitecta & Interiorista" },
+  "titulo": {
+    "en": "Architect & Interior Designer",
+    "es": "Arquitecta & Interiorista"
+  },
   "ciudad": "Barcelona",
   "retrato": "portrait-2.png",
   "contacto": {
@@ -19,72 +22,195 @@
   "experiencia": [
     {
       "id": "luv",
-      "fechas": "2025 – Now", "fechas_es": "2025 – Hoy", "ciudad": "Barcelona",
-      "rol": { "en": "3D Concept Developer", "es": "3D Concept Developer" },
+      "fechas": "2025 – Now",
+      "fechas_es": "2025 – Hoy",
+      "ciudad": "Barcelona",
+      "rol": {
+        "en": "3D Concept Developer",
+        "es": "3D Concept Developer"
+      },
       "empresa": "LUV Studio",
-      "tags": ["residential", "luxury", "3d", "commercial", "documentation"],
+      "tags": [
+        "residential",
+        "luxury",
+        "3d",
+        "commercial",
+        "documentation"
+      ],
       "desc": {
         "en": "Concept development, spatial planning and 3D visualisation for luxury residential and commercial interiors: materials, lighting and custom furniture, from first concept to construction documentation.",
         "es": "Desarrollo de concepto, planificación espacial y visualización 3D de interiores residenciales y comerciales de lujo: materiales, iluminación y mobiliario a medida, del primer concepto a la documentación de obra."
+      },
+      "puntos": {
+        "en": [
+          "Concept development, spatial planning and 3D visualisation for luxury residential and commercial interiors.",
+          "Materials specification, lighting design and custom furniture detailing.",
+          "From first concept to construction documentation in SketchUp, Enscape, V-Ray and AutoCAD, working with architects, contractors and suppliers."
+        ],
+        "es": [
+          "Desarrollo de concepto, planificación espacial y visualización 3D de interiores residenciales y comerciales de lujo.",
+          "Especificación de materiales, diseño de iluminación y detalle de mobiliario a medida.",
+          "Del primer concepto a la documentación de obra en SketchUp, Enscape, V-Ray y AutoCAD, con arquitectos, contratistas y proveedores."
+        ]
       }
     },
     {
       "id": "bauden",
-      "fechas": "2023 – 2024", "fechas_es": "2023 – 2024", "ciudad": "Quito",
-      "rol": { "en": "Project Manager", "es": "Project Manager" },
+      "fechas": "2023 – 2024",
+      "fechas_es": "2023 – 2024",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Project Manager",
+        "es": "Project Manager"
+      },
       "empresa": "Bauden Architects",
-      "tags": ["retail", "hospitality", "management", "budget", "construction"],
+      "tags": [
+        "retail",
+        "hospitality",
+        "management",
+        "budget",
+        "construction"
+      ],
       "desc": {
         "en": "Directed retail and hospitality projects end-to-end: design teams, contractors, timelines and budgets across multiple sites at once.",
         "es": "Dirigí proyectos de retail y hospitality de principio a fin: equipos de diseño, contratistas, plazos y presupuestos en varias obras a la vez."
+      },
+      "puntos": {
+        "en": [
+          "Directed full-scope retail and hospitality projects from concept to delivery.",
+          "Coordinated design teams, contractors, timelines and budgets across several sites at once.",
+          "Kept brand identity, spatial planning, materials and construction documentation aligned."
+        ],
+        "es": [
+          "Dirigí proyectos completos de retail y hospitality, del concepto a la entrega.",
+          "Coordiné equipos de diseño, contratistas, plazos y presupuestos en varias obras a la vez.",
+          "Mantuve alineados identidad de marca, distribución, materiales y documentación de obra."
+        ]
       }
     },
     {
       "id": "marina",
-      "fechas": "2022 – 2023", "fechas_es": "2022 – 2023", "ciudad": "Quito",
-      "rol": { "en": "Architect · Retail & Commercial", "es": "Arquitecta · Retail & Comercial" },
+      "fechas": "2022 – 2023",
+      "fechas_es": "2022 – 2023",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Architect · Retail & Commercial",
+        "es": "Arquitecta · Retail & Comercial"
+      },
       "empresa": "Marina Group",
-      "tags": ["retail", "commercial", "brand", "customer-journey", "construction"],
+      "tags": [
+        "retail",
+        "commercial",
+        "brand",
+        "customer-journey",
+        "construction"
+      ],
       "desc": {
         "en": "Led retail and commercial interiors from brief to on-site delivery, translating each brand into cohesive spaces and customer journeys.",
         "es": "Lideré interiores comerciales y de retail del brief a la entrega en obra, traduciendo cada marca a espacios y recorridos de cliente coherentes."
+      },
+      "puntos": {
+        "en": [
+          "Led retail and commercial interior projects from brief to on-site delivery.",
+          "Translated each brand's identity into cohesive spaces and customer journeys.",
+          "3D visualisation and construction drawings in SketchUp, AutoCAD, V-Ray and Revit."
+        ],
+        "es": [
+          "Lideré proyectos de interiorismo comercial y retail del brief a la entrega en obra.",
+          "Traduje la identidad de cada marca a espacios y recorridos de cliente coherentes.",
+          "Visualización 3D y planos de obra en SketchUp, AutoCAD, V-Ray y Revit."
+        ]
       }
     },
     {
       "id": "omah",
-      "fechas": "2021 – 2022", "fechas_es": "2021 – 2022", "ciudad": "Quito",
-      "rol": { "en": "Junior Architect", "es": "Arquitecta Junior" },
+      "fechas": "2021 – 2022",
+      "fechas_es": "2021 – 2022",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Junior Architect",
+        "es": "Arquitecta Junior"
+      },
       "empresa": "OMAH Creative Design",
-      "tags": ["hospitality", "retail", "moodboards", "drawings", "3d"],
+      "tags": [
+        "hospitality",
+        "retail",
+        "moodboards",
+        "drawings",
+        "3d"
+      ],
       "desc": {
         "en": "Interior and spatial design for hospitality and retail clients: concept, moodboards, technical drawings and 3D visualisation.",
         "es": "Interiorismo y diseño espacial para clientes de hospitality y retail: concepto, moodboards, planos técnicos y visualización 3D."
+      },
+      "puntos": {
+        "en": [
+          "Interior and spatial design for hospitality and retail clients.",
+          "Concept development, spatial planning, moodboards, technical drawings and 3D visualisation."
+        ],
+        "es": [
+          "Interiorismo y diseño espacial para clientes de hospitality y retail.",
+          "Concepto, planificación espacial, moodboards, planos técnicos y visualización 3D."
+        ]
       }
     },
     {
       "id": "construbal",
-      "fechas": "2020", "fechas_es": "2020", "ciudad": "Quito",
-      "rol": { "en": "Architecture & Graphic Design Intern", "es": "Prácticas de Arquitectura y Diseño Gráfico" },
+      "fechas": "2020",
+      "fechas_es": "2020",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Architecture & Graphic Design Intern",
+        "es": "Prácticas de Arquitectura y Diseño Gráfico"
+      },
       "empresa": "Construbal",
-      "tags": ["branding", "graphic", "real-estate"],
+      "tags": [
+        "branding",
+        "graphic",
+        "real-estate"
+      ],
       "desc": {
         "en": "Dual architecture and graphic design role; led the company's full rebranding.",
         "es": "Doble rol de arquitectura y diseño gráfico; lideré el rebranding completo de la empresa."
+      },
+      "puntos": {
+        "en": [
+          "Dual architecture and graphic design role in a construction and real-estate company.",
+          "Led the company's full rebranding."
+        ],
+        "es": [
+          "Doble rol de arquitectura y diseño gráfico en una constructora e inmobiliaria.",
+          "Lideré el rebranding completo de la empresa."
+        ]
       }
     }
   ],
   "educacion": [
     {
-      "fechas": "2025", "ciudad": "Barcelona",
-      "titulo": { "en": "Master in Advanced Design Management, Strategy & Entrepreneurship", "es": "Máster en Advanced Design Management, Strategy & Entrepreneurship" },
+      "fechas": "2025",
+      "ciudad": "Barcelona",
+      "titulo": {
+        "en": "Master in Advanced Design Management, Strategy & Entrepreneurship",
+        "es": "Máster en Advanced Design Management, Strategy & Entrepreneurship"
+      },
       "centro": "ELISAVA",
-      "nota": { "en": "Scholarship winner", "es": "Becada" }
+      "nota": {
+        "en": "Scholarship winner",
+        "es": "Becada"
+      }
     },
     {
-      "fechas": "2017 – 2022", "ciudad": "Quito",
-      "titulo": { "en": "Degree in Architecture", "es": "Arquitectura" },
+      "fechas": "2017 – 2022",
+      "ciudad": "Quito",
+      "titulo": {
+        "en": "Degree in Architecture",
+        "es": "Arquitectura"
+      },
       "centro": "USFQ",
-      "nota": { "en": "Minor in Graphic Design", "es": "Minor en Diseño Gráfico" }
+      "nota": {
+        "en": "Minor in Graphic Design",
+        "es": "Minor en Diseño Gráfico"
+      }
     }
   ],
   "capacidades": {
@@ -113,10 +239,26 @@
       "Gestión del proyecto de principio a fin"
     ]
   },
-  "software": ["SketchUp", "Layout", "Enscape", "D5", "V-Ray", "AutoCAD", "Revit", "Photoshop", "Illustrator"],
+  "software": [
+    "SketchUp",
+    "Layout",
+    "Enscape",
+    "D5",
+    "V-Ray",
+    "AutoCAD",
+    "Revit",
+    "Photoshop",
+    "Illustrator"
+  ],
   "idiomas": {
-    "en": ["Spanish · Native", "English · Professional (C1)"],
-    "es": ["Español · Nativo", "Inglés · Profesional (C1)"]
+    "en": [
+      "Spanish · Native",
+      "English · Professional (C1)"
+    ],
+    "es": [
+      "Español · Nativo",
+      "Inglés · Profesional (C1)"
+    ]
   },
   "extra": {
     "en": "Founder of darqdis, an architecture education platform (50K+ followers) teaching spatial design and AI-assisted workflows.",

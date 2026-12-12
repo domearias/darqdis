@@ -1,31 +1,39 @@
 ---
 name: portafolio-pdf
 description: >-
-  Genera el portafolio + CV en PDF de Doménica a medida para una oferta de
-  trabajo concreta. Úsalo SIEMPRE que suba una captura (screenshot) de una oferta
+  Genera DOS PDF de Doménica a medida para una oferta de trabajo concreta: el
+  portafolio (A4 apaisado) y el CV (A4 vertical, 1 página). Úsalo SIEMPRE que suba una captura (screenshot) de una oferta
   de empleo (LinkedIn, InfoJobs, web de un estudio, email de un reclutador…) o
   pegue el texto de la oferta y diga cosas como "hazme el portafolio para esto",
-  "quiero aplicar", "me postulo a este trabajo", "portafolio en PDF", "adapta mi
-  portafolio", o simplemente mande la captura de una vacante a secas. El skill lee
-  la oferta, elige los proyectos que encajan, escribe los textos y genera un PDF
-  A4 apaisado con la marca darqdis (Poppins, oxblood, beige). No lo uses para
+  "quiero aplicar", "me postulo a este trabajo", "portafolio en PDF", "hazme el CV",
+  "adapta mi CV", "adapta mi portafolio", o simplemente mande la captura de una vacante a secas. El skill lee
+  la oferta, elige los proyectos que encajan, escribe los textos y genera los dos
+  PDF con la marca darqdis (Poppins, oxblood, beige). Si solo pide uno de los
+  dos, genera solo ese. No lo uses para
   cambios de la web ni para la página /application/ (esa es otra cosa).
 ---
 
-# Portafolio PDF a medida
+# Portafolio + CV en PDF a medida
 
-Doménica sube la captura de una oferta. Tú le devuelves un PDF listo para enviar,
-adaptado a esa empresa y a ese puesto: portada "Preparado para {empresa}", una
-página de "por qué yo" que responde a lo que pide la oferta, 3–5 proyectos
-elegidos para ese puesto, CV y contacto.
+Doménica sube la captura de una oferta. Tú le devuelves **dos PDF** listos para
+enviar, adaptados a esa empresa y a ese puesto, a partir de **una sola ficha**:
+
+- **Portafolio** (A4 apaisado, 7–9 páginas): portada "Preparado para {empresa}",
+  "por qué yo" respondiendo a lo que pide la oferta, 3–5 proyectos, CV y contacto.
+- **CV** (A4 vertical, 1 página): cabecera con foto y contacto, perfil adaptado,
+  experiencia con viñetas, formación, capacidades, software, idiomas y los mismos
+  proyectos en lista. Texto real (seleccionable), así que lo leen bien los
+  filtros automáticos (ATS) de los portales.
+
+Si pide solo uno ("solo el CV"), genera solo ese con `--solo cv` o `--solo portafolio`.
 
 Todo el diseño ya está hecho en `scripts/build.mjs`. Tu trabajo es **leer la
 oferta, decidir y escribir**; el script maqueta.
 
 ```
 .claude/skills/portafolio-pdf/
-├── scripts/build.mjs          ← maqueta y exporta el PDF (no hace falta tocarlo)
-├── datos/perfil.json          ← CV: experiencia, formación, capacidades, contacto (EN + ES)
+├── scripts/build.mjs          ← maqueta y exporta los dos PDF (no hace falta tocarlo)
+├── datos/perfil.json          ← CV: experiencia (con viñetas), formación, capacidades, contacto (EN + ES)
 ├── datos/proyectos-extra.json ← etiquetas por proyecto + proyectos que no están en la web
 ├── ejemplos/ejemplo-retail-en.json ← una ficha de oferta completa, para copiar la forma
 └── fonts/                     ← Poppins (local, no depende de internet)
@@ -118,8 +126,14 @@ Opcionales:
 - `experiencia.orden`: pon primero los puestos más relevantes (ids: `luv`,
   `bauden`, `marina`, `omah`, `construbal`). Ej. retail → `marina`, `bauden`, `luv`…
 - `experiencia.ocultar`: ids que sobran (ej. `construbal` en ofertas senior).
-- `experiencia.desc`: `{ "marina": "texto" }` para reenfocar una descripción
-  (mismos hechos, otras palabras; máx. 35 palabras).
+- `experiencia.desc`: `{ "marina": "texto" }` para reenfocar la descripción
+  corta de la página de CV del portafolio (mismos hechos; máx. 35 palabras).
+- `experiencia.puntos`: `{ "marina": ["…", "…"] }` para reenfocar las viñetas
+  del CV (2–3 viñetas, máx. 16 palabras cada una, mismos hechos que
+  `perfil.json`). Úsalo para meter las palabras clave de la oferta.
+- `cv.perfil`: el perfil de arriba del CV, adaptado a la oferta. Máx. 40
+  palabras, sin "apasionada" ni frases hechas. Si no, sale el resumen genérico.
+  **Ponlo siempre**: es lo primero que lee el reclutador.
 - `capacidades`: lista propia de 8–10 capacidades (sacadas de `perfil.json`)
   ordenadas según la oferta. Si no, salen las de siempre.
 - `acento`: color de acento. Por defecto el oxblood de la marca `#5C2E26`. Usa
@@ -137,21 +151,25 @@ Nombre: `_meta/portafolios/AAAA-MM-<empresa-en-minusculas-con-guiones>.json`
 node .claude/skills/portafolio-pdf/scripts/build.mjs _meta/portafolios/2026-12-casa-norte.json --preview _meta/portafolios/vista/2026-12-casa-norte
 ```
 
-Saca `_meta/portafolios/2026-12-casa-norte.pdf` y un PNG por página en la
-carpeta de vista. Si Playwright no está instalado (pasa en un PC propio, no en
+Saca `_meta/portafolios/2026-12-casa-norte-portafolio.pdf`,
+`_meta/portafolios/2026-12-casa-norte-cv.pdf` y un PNG por página en la carpeta
+de vista (`portafolio-p01.png`…, `cv-p01.png`). Si Playwright no está instalado (pasa en un PC propio, no en
 la nube): `npm i -g playwright` y `npx playwright install chromium`.
 
 ## Paso 5 — Revisar
 
 - Si el script dice **"Textos que no caben"**, acorta ese texto en la ficha y
   vuelve a generar. No toques el CSS para que quepa.
-- Mira al menos la portada, la página 2 y un proyecto en las vistas previas:
+- El CV tiene que caber en **una** página: si avisa que no cabe, recorta
+  viñetas (`experiencia.puntos`), oculta `construbal` o pasa `capacidades` a 8.
+- Mira al menos la portada, la página 2, un proyecto y el CV en las vistas previas:
   que la portada no repita el render del proyecto 01, que los recortes de los
   renders se vean bien, que no haya nada raro.
 
 ## Paso 6 — Entregar
 
-- Mándale el PDF con `SendUserFile` (y las vistas previas solo si las pide).
+- Mándale los dos PDF con `SendUserFile` en una sola llamada (y las vistas
+  previas solo si las pide).
 - En el mensaje, en 2–3 líneas: qué proyectos elegiste y por qué, y qué
   requisito de la oferta respondiste en la página 2. Ofrece cambiar proyectos,
   tono o idioma.

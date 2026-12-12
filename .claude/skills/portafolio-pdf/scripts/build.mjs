@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-// Genera el portafolio PDF a medida para una oferta de trabajo.
+// Genera el portafolio PDF y el CV PDF a medida para una oferta de trabajo.
 //
-//   node build.mjs <oferta.json> [--out portafolio.pdf] [--preview carpeta]
+//   node build.mjs <oferta.json> [--solo portafolio|cv] [--out base] [--preview carpeta]
+//
+// Salen dos archivos junto a la ficha: <base>-portafolio.pdf (A4 apaisado)
+// y <base>-cv.pdf (A4 vertical, 1 página). Con --solo se genera uno solo.
 //
 // Lee: datos/perfil.json (CV), proyecto.html (objeto DATA = proyectos de la web)
 // y datos/proyectos-extra.json (etiquetas + proyectos que no están en la web).
 // La oferta (oferta.json) la escribe Claude a partir de la captura del anuncio.
-// Salida: PDF A4 apaisado. Con --preview guarda además un PNG por página
+// Con --preview guarda además un PNG por página
 // para revisarlo, y siempre avisa si algún texto no cabe en su caja.
 
 import fs from 'node:fs';
@@ -22,13 +25,14 @@ const REPO = path.resolve(SKILL, '../../..');
 // ---------- argumentos ----------
 const args = process.argv.slice(2);
 if (!args[0] || args[0].startsWith('--')) {
-  console.error('Uso: node build.mjs <oferta.json> [--out archivo.pdf] [--preview carpeta]');
+  console.error('Uso: node build.mjs <oferta.json> [--solo portafolio|cv] [--out base] [--preview carpeta]');
   process.exit(2);
 }
 const flag = (n) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : null; };
 const ofertaPath = path.resolve(args[0]);
 const oferta = JSON.parse(fs.readFileSync(ofertaPath, 'utf8'));
-const outPdf = path.resolve(flag('--out') || ofertaPath.replace(/\.json$/i, '.pdf'));
+const outBase = path.resolve(flag('--out') || ofertaPath).replace(/(-portafolio|-cv)?\.(json|pdf)$/i, '');
+const solo = flag('--solo');
 const previewDir = flag('--preview') ? path.resolve(flag('--preview')) : null;
 
 const perfil = JSON.parse(fs.readFileSync(path.join(SKILL, 'datos/perfil.json'), 'utf8'));
@@ -65,11 +69,13 @@ const T = {
         work: 'Selected work', relevance: 'Why it matters for', experience: 'Experience', education: 'Education',
         capabilities: 'Capabilities', software: 'Software', languages: 'Languages', cv: 'Curriculum',
         talk: 'Let’s <em>talk.</em>', email: 'Email', phone: 'Phone', web: 'Web', linkedin: 'LinkedIn', instagram: 'Instagram',
+        profile: 'Profile', selected: 'Selected projects', fullPortfolio: 'Full portfolio', cvTitle: 'Curriculum Vitae',
         months: ['January','February','March','April','May','June','July','August','September','October','November','December'] },
   es: { portfolio: 'Portafolio', preparedFor: 'Preparado para', why: 'Por qué yo', lookingFor: 'Buscáis', iBring: 'Lo que aporto',
         work: 'Proyectos seleccionados', relevance: 'Por qué importa para', experience: 'Experiencia', education: 'Formación',
         capabilities: 'Capacidades', software: 'Software', languages: 'Idiomas', cv: 'Currículum',
         talk: '¿<em>Hablamos?</em>', email: 'Email', phone: 'Teléfono', web: 'Web', linkedin: 'LinkedIn', instagram: 'Instagram',
+        profile: 'Perfil', selected: 'Proyectos seleccionados', fullPortfolio: 'Portafolio completo', cvTitle: 'Currículum',
         months: ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'] },
 }[L];
 
@@ -237,12 +243,13 @@ function pBack() {
 
 // ---------- HTML ----------
 const font = (f) => pathToFileURL(path.join(SKILL, 'fonts', f)).href;
-const css = `
+const fontsCss = `
 @font-face{font-family:P;font-weight:300;src:url('${font('Poppins-Light.ttf')}')}
 @font-face{font-family:P;font-weight:400;src:url('${font('Poppins-Regular.ttf')}')}
 @font-face{font-family:P;font-weight:500;src:url('${font('Poppins-Medium.ttf')}')}
 @font-face{font-family:P;font-weight:600;src:url('${font('Poppins-SemiBold.ttf')}')}
-@font-face{font-family:P;font-weight:700;src:url('${font('Poppins-Bold.ttf')}')}
+@font-face{font-family:P;font-weight:700;src:url('${font('Poppins-Bold.ttf')}')}`;
+const css = fontsCss + `
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bone:#FAFAF7;--beige:#F0EDE6;--panel:#ECE6DC;--esp:#1A1714;--ink:#111009;--soft:#3D3830;--acc:${ACC};--olive:#6E6A4D;--r:5mm}
@@ -332,47 +339,173 @@ h1,h2,.cover__band,.back__band{font-weight:700;text-transform:uppercase;letter-s
 .back__band{margin:0 -15mm;border-top:.25mm solid #3A342E;padding:6mm 15mm 16mm;font-size:62pt;color:#2E2924;white-space:nowrap}
 `;
 
-const pages = [pCover(), pWhy(), ...proyectos.map(pProject)];
-pages.push(pCV(proyectos.length % 2 ? 'beige' : 'bone'), pBack());
-const html = `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><title>${h(perfil.nombre)} · ${h(T.portfolio)} · ${h(empresa)}</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
+// ---------- CV (A4 vertical, 1 página) ----------
+function cvDoc() {
+  const c = perfil.contacto;
+  const tel = c.telefono.replace(/\s/g, '');
+  const ex = oferta.experiencia || {};
+  const cvo = oferta.cv || {};
+  let exp = perfil.experiencia.slice();
+  if (ex.orden) exp = ex.orden.map((id) => exp.find((e) => e.id === id)).filter(Boolean);
+  if (ex.ocultar) exp = exp.filter((e) => !ex.ocultar.includes(e.id));
+  const caps = oferta.capacidades || perfil.capacidades[L];
+  const perfilTxt = cvo.perfil || perfil.resumen[L];
+  const sel = proyectos.map((p) => ({
+    name: plain(p.name),
+    meta: [L === 'es' ? p.type : (p.typeEn || p.type), (p.loc || '').split(',')[0], p.year].filter(Boolean).join(' · '),
+  }));
+  const body = `<section class="page cvp">
+    <header class="cvp__head">
+      <div class="cvp__id">
+        <p class="kicker">${h(T.cvTitle)}</p>
+        <h1 class="cvp__name">${h(perfil.nombre)}</h1>
+        <p class="cvp__title">${h(perfil.titulo[L])}</p>
+        <p class="cvp__contact">
+          <a href="mailto:${c.email}">${h(c.email)}</a><span>·</span><a href="tel:${tel}">${h(c.telefono)}</a><span>·</span>${h(oferta.ciudad_cv || perfil.ciudad)}<br>
+          <a href="https://${c.web}">${h(c.web)}</a><span>·</span><a href="https://www.${c.linkedin}">${h(c.linkedin)}</a><span>·</span>${h(c.instagram)}
+        </p>
+        ${empresa ? `<p class="label cvp__for">${h(T.preparedFor)} ${h(empresa)}${puesto ? ' · ' + h(puesto) : ''}</p>` : ''}
+      </div>
+      <div class="cvp__photo"><img src="${img(perfil.retrato)}" alt=""></div>
+    </header>
+    <div class="cvp__body">
+      <div class="cvp__profile" data-fit><p class="label">${h(T.profile)}</p><p>${h(perfilTxt)}</p></div>
+      <div class="cvp__cols">
+        <div class="cvp__main" data-fit>
+          <h2 class="cvp__h">${h(T.experience)}</h2>
+          ${exp.map((e) => {
+            const pts = (ex.puntos && ex.puntos[e.id]) || (e.puntos && e.puntos[L]) || [(ex.desc && ex.desc[e.id]) || e.desc[L]];
+            return `<div class="cvp__job">
+              <div class="cvp__jobhead"><p class="cvp__role">${h(e.rol[L])} <span>· ${h(e.empresa)}</span></p><p class="cvp__when">${h(L === 'es' ? e.fechas_es : e.fechas)} · ${h(e.ciudad)}</p></div>
+              <ul>${pts.map((t) => `<li>${h(t)}</li>`).join('')}</ul>
+            </div>`;
+          }).join('')}
+          <h2 class="cvp__h">${h(T.education)}</h2>
+          ${perfil.educacion.map((e) => `<div class="cvp__job">
+            <div class="cvp__jobhead"><p class="cvp__role">${h(e.titulo[L])}</p><p class="cvp__when">${h(e.fechas)} · ${h(e.ciudad)}</p></div>
+            <p class="cvp__org">${h(e.centro)} · ${h(e.nota[L])}</p>
+          </div>`).join('')}
+        </div>
+        <aside class="cvp__side" data-fit>
+          <h2 class="cvp__h">${h(T.capabilities)}</h2>
+          <ul class="cvp__caps">${caps.map((x) => `<li>${h(x)}</li>`).join('')}</ul>
+          <h2 class="cvp__h">${h(T.software)}</h2>
+          <p class="cvp__small">${h(perfil.software.join(' · '))}</p>
+          <h2 class="cvp__h">${h(T.languages)}</h2>
+          <p class="cvp__small">${perfil.idiomas[L].map(h).join('<br>')}</p>
+          <h2 class="cvp__h">${h(T.selected)}</h2>
+          ${sel.map((p) => `<p class="cvp__proj"><b>${h(p.name)}</b><br>${h(p.meta)}</p>`).join('')}
+          <p class="cvp__small cvp__more">${h(T.fullPortfolio)}: <a href="https://darqdis.com/proyectos">darqdis.com/proyectos</a></p>
+          <p class="cvp__small cvp__extra">${h(perfil.extra[L])}</p>
+        </aside>
+      </div>
+    </div>
+  </section>`;
+  const cssCV = fontsCss + `
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bone:#FAFAF7;--panel:#ECE6DC;--ink:#111009;--soft:#3D3830;--acc:${ACC};--line:#D5CDC1}
+html,body{background:var(--bone)}
+body{font-family:P,sans-serif;font-weight:300;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+em{font-style:normal;color:var(--acc)}
+.page{width:210mm;height:297mm;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bone)}
+.kicker,.label{font-weight:500;font-size:6.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.kicker{color:var(--acc);display:flex;align-items:center;gap:3mm}
+.kicker::before{content:"";width:8mm;height:.3mm;background:currentColor}
+.cvp__head{background:var(--panel);padding:13mm 14mm 10mm;display:grid;grid-template-columns:1fr 34mm;gap:10mm;align-items:end}
+.cvp__name{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:30pt;line-height:1.02;margin-top:3.5mm}
+.cvp__title{font-size:11.5pt;font-weight:300;margin-top:1.5mm}
+.cvp__contact{font-size:7.6pt;line-height:1.75;margin-top:4mm;font-weight:400}
+.cvp__contact span{margin:0 1.8mm;color:#9C9286}
+.cvp__for{margin-top:3.5mm;color:var(--acc)}
+.cvp__photo{height:44mm;border-radius:4mm;overflow:hidden;background:#E2DACD}
+.cvp__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(2.1) translate(8%,2%);transform-origin:44% 14%}
+.cvp__body{padding:8mm 14mm 9mm;display:flex;flex-direction:column;flex:1;min-height:0}
+.cvp__profile{max-height:34mm;overflow:hidden}
+.cvp__profile p:last-child{font-size:9pt;line-height:1.55;margin-top:1.8mm}
+.cvp__cols{display:grid;grid-template-columns:1fr 57mm;gap:9mm;flex:1;min-height:0;margin-top:5mm}
+.cvp__main,.cvp__side{min-height:0;overflow:hidden}
+.cvp__h{font-weight:700;text-transform:uppercase;letter-spacing:-.01em;font-size:10pt;padding-bottom:1.6mm;border-bottom:.3mm solid var(--ink);margin:4.5mm 0 2.4mm}
+.cvp__main .cvp__h:first-child,.cvp__side .cvp__h:first-child{margin-top:0}
+.cvp__job{padding:1.6mm 0 2.2mm;border-bottom:.25mm solid var(--line)}
+.cvp__job:last-of-type{border-bottom:0}
+.cvp__jobhead{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}
+.cvp__role{font-weight:600;font-size:8.6pt;line-height:1.3}
+.cvp__role span{font-weight:500;color:var(--acc)}
+.cvp__when{font-size:6.9pt;color:var(--soft);white-space:nowrap;font-weight:400}
+.cvp__org{font-size:7.6pt;color:var(--acc);font-weight:500;margin-top:.6mm}
+.cvp__job ul{margin-top:1.1mm;padding-left:3.2mm}
+.cvp__job li{font-size:7.7pt;line-height:1.5;color:var(--soft)}
+.cvp__job li::marker{color:var(--acc)}
+.cvp__caps{list-style:none}
+.cvp__caps li{font-size:7.3pt;line-height:1.3;padding:.75mm 0;border-bottom:.25mm solid var(--line)}
+.cvp__small{font-size:7.6pt;line-height:1.55}
+.cvp__proj{font-size:7.2pt;line-height:1.4;color:var(--soft);margin-bottom:1.6mm}
+.cvp__proj b{font-weight:600;color:var(--ink);font-size:7.8pt}
+.cvp__more{margin-top:2.4mm}
+.cvp__more a{color:var(--acc);font-weight:500}
+.cvp__extra{margin-top:3mm;color:var(--soft)}
+`;
+  return `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><title>${h(perfil.nombre)} · CV · ${h(empresa)}</title><style>${cssCV}</style></head><body>${body}</body></html>`;
+}
+
+// ---------- documentos ----------
+const docs = [];
+if (solo !== 'cv') {
+  const pages = [pCover(), pWhy(), ...proyectos.map(pProject)];
+  pages.push(pCV(proyectos.length % 2 ? 'beige' : 'bone'), pBack());
+  docs.push({
+    tipo: 'portafolio', out: `${outBase}-portafolio.pdf`, vw: 1123, vh: 794,
+    html: `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><title>${h(perfil.nombre)} · ${h(T.portfolio)} · ${h(empresa)}</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`,
+  });
+}
+if (solo !== 'portafolio') docs.push({ tipo: 'cv', out: `${outBase}-cv.pdf`, vw: 794, vh: 1123, html: cvDoc() });
 
 // ---------- render ----------
 let chromium;
 try { ({ chromium } = require('playwright')); }
 catch { console.error('Falta Playwright: npm i -g playwright && npx playwright install chromium'); process.exit(1); }
 
-fs.mkdirSync(path.dirname(outPdf), { recursive: true });
-const htmlPath = outPdf.replace(/\.pdf$/i, '.html');
-fs.writeFileSync(htmlPath, html);
-
+fs.mkdirSync(path.dirname(outBase), { recursive: true });
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1123, height: 794 } });
-await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load' });
-await page.evaluate(() => document.fonts.ready);
+let algunAviso = false;
+for (const d of docs) {
+  const htmlPath = d.out.replace(/\.pdf$/i, '.html');
+  fs.writeFileSync(htmlPath, d.html);
+  const page = await browser.newPage({ viewport: { width: d.vw, height: d.vh } });
+  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
 
-// avisos de texto que no cabe
-const overflows = await page.evaluate(() => [...document.querySelectorAll('[data-fit]')]
-  .filter((el) => { const tol = Math.max(3, parseFloat(getComputedStyle(el).fontSize) * 0.4); return el.scrollHeight > el.clientHeight + tol || el.scrollWidth > el.clientWidth + tol; })
-  .map((el) => {
-    const pg = [...document.querySelectorAll('.page')].indexOf(el.closest('.page')) + 1;
-    return `página ${pg}: .${el.className.split(' ')[0]} (${el.scrollHeight}px de ${el.clientHeight}px) «${el.textContent.trim().slice(0, 50)}…»`;
-  }));
-const anchoBanda = await page.evaluate(() => [...document.querySelectorAll('.cover__band span,.back__band span')]
-  .some((s) => s.getBoundingClientRect().right > document.querySelector('.page').getBoundingClientRect().right));
-if (anchoBanda) overflows.push('el nombre de la banda no cabe a lo ancho');
+  // avisos de texto que no cabe
+  const overflows = await page.evaluate(() => [...document.querySelectorAll('[data-fit]')]
+    .filter((el) => { const tol = Math.max(3, parseFloat(getComputedStyle(el).fontSize) * 0.4); return el.scrollHeight > el.clientHeight + tol || el.scrollWidth > el.clientWidth + tol; })
+    .map((el) => {
+      const pg = [...document.querySelectorAll('.page')].indexOf(el.closest('.page')) + 1;
+      return `página ${pg}: .${el.className.split(' ')[0]} (${el.scrollHeight}px de ${el.clientHeight}px) «${el.textContent.trim().slice(0, 50)}…»`;
+    }));
+  const anchoBanda = await page.evaluate(() => [...document.querySelectorAll('.cover__band span,.back__band span')]
+    .some((s) => s.getBoundingClientRect().right > document.querySelector('.page').getBoundingClientRect().right));
+  if (anchoBanda) overflows.push('el nombre de la banda no cabe a lo ancho');
 
-await page.pdf({ path: outPdf, preferCSSPageSize: true, printBackground: true });
+  await page.pdf({ path: d.out, preferCSSPageSize: true, printBackground: true });
+  const n = await page.$$eval('.page', (els) => els.length);
+  if (previewDir) {
+    fs.mkdirSync(previewDir, { recursive: true });
+    const els = await page.$$('.page');
+    for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(previewDir, `${d.tipo}-p${String(i + 1).padStart(2, '0')}.png`) });
+  }
+  await page.close();
+  fs.unlinkSync(htmlPath);
 
-if (previewDir) {
-  fs.mkdirSync(previewDir, { recursive: true });
-  const els = await page.$$('.page');
-  for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(previewDir, `p${String(i + 1).padStart(2, '0')}.png`) });
+  const kb = Math.round(fs.statSync(d.out).size / 1024);
+  console.log(`✓ ${d.tipo.toUpperCase()}: ${d.out} (${n} página${n > 1 ? 's' : ''}, ${kb} KB)`);
+  if (overflows.length) {
+    algunAviso = true;
+    console.log(`⚠ ${d.tipo}: textos que no caben (acórtalos en la ficha y vuelve a generar):`);
+    overflows.forEach((o) => console.log('  - ' + o));
+  }
 }
 await browser.close();
-fs.unlinkSync(htmlPath);
-
-const kb = Math.round(fs.statSync(outPdf).size / 1024);
-console.log(`✓ PDF: ${outPdf} (${pages.length} páginas, ${kb} KB)`);
 if (previewDir) console.log(`✓ Vistas previas: ${previewDir}`);
-if (overflows.length) { console.log('⚠ Textos que no caben (acórtalos en la oferta y vuelve a generar):'); overflows.forEach((o) => console.log('  - ' + o)); }
-else console.log('✓ Todos los textos caben.');
+if (!algunAviso) console.log('✓ Todos los textos caben.');

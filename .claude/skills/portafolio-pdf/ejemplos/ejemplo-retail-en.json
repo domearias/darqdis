@@ -9,17 +9,52 @@
   "titular": "Stores that feel like the <em>brand</em> before a word is read.",
   "intro": "You're growing a store network across Europe and need someone who can carry the brand from concept to opening day. I've spent six years doing exactly that: retail and hospitality spaces in Quito, luxury interiors in Barcelona, and the 3D and construction work that gets them built.",
   "encaje": [
-    { "piden": "Concept-to-handover store design", "aporto": "End-to-end retail projects at Marina Group and Bauden, from brief to on-site delivery." },
-    { "piden": "Brand guidelines translated into space", "aporto": "Sisters Kitchen, Piza and Holy Cow: brand, layout and materials designed as one system." },
-    { "piden": "Strong 3D and technical drawings", "aporto": "SketchUp, Enscape, V-Ray and AutoCAD daily at LUV Studio, through to construction documentation." },
-    { "piden": "Multi-site coordination", "aporto": "Managed contractors, timelines and budgets across several sites at once as Project Manager." }
+    {
+      "piden": "Concept-to-handover store design",
+      "aporto": "End-to-end retail projects at Marina Group and Bauden, from brief to on-site delivery."
+    },
+    {
+      "piden": "Brand guidelines translated into space",
+      "aporto": "Sisters Kitchen, Piza and Holy Cow: brand, layout and materials designed as one system."
+    },
+    {
+      "piden": "Strong 3D and technical drawings",
+      "aporto": "SketchUp, Enscape, V-Ray and AutoCAD daily at LUV Studio, through to construction documentation."
+    },
+    {
+      "piden": "Multi-site coordination",
+      "aporto": "Managed contractors, timelines and budgets across several sites at once as Project Manager."
+    }
   ],
   "proyectos": [
-    { "slug": "sisters-kitchen", "porque": "Shows the full brand-to-space system you describe: zoning, counter heights and materials all carry the identity." },
-    { "slug": "piza", "porque": "A fast-casual format built to be repeated, close to a roll-out store concept." },
-    { "slug": "holy-cow", "porque": "A concept store where the space itself becomes part of the brand memory." },
-    { "slug": "diagonal-499", "porque": "Material and lighting finesse at the premium level your flagship stores need." }
+    {
+      "slug": "sisters-kitchen",
+      "porque": "Shows the full brand-to-space system you describe: zoning, counter heights and materials all carry the identity."
+    },
+    {
+      "slug": "piza",
+      "porque": "A fast-casual format built to be repeated, close to a roll-out store concept."
+    },
+    {
+      "slug": "holy-cow",
+      "porque": "A concept store where the space itself becomes part of the brand memory."
+    },
+    {
+      "slug": "diagonal-499",
+      "porque": "Material and lighting finesse at the premium level your flagship stores need."
+    }
   ],
-  "experiencia": { "orden": ["marina", "bauden", "luv", "omah", "construbal"] },
-  "cierre": "I'd love to show you how I'd approach your next store opening. Happy to talk whenever suits you."
+  "experiencia": {
+    "orden": [
+      "marina",
+      "bauden",
+      "luv",
+      "omah",
+      "construbal"
+    ]
+  },
+  "cierre": "I'd love to show you how I'd approach your next store opening. Happy to talk whenever suits you.",
+  "cv": {
+    "perfil": "Spatial and interior designer with 6+ years in retail, hospitality and luxury residential. I take store concepts from brand brief to opening day: layout, materials, 3D and construction documentation."
+  }
 }
