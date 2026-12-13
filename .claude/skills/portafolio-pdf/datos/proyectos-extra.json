@@ -1,5 +1,5 @@
 {
-  "_nota": "Los proyectos se leen de proyecto.html (objeto DATA), así que un proyecto nuevo en la web aparece aquí solo. Este archivo solo añade etiquetas para elegir proyectos según la oferta, la frase corta en inglés, y proyectos que no están en DATA.",
+  "_nota": "Los proyectos se leen de proyecto.html (objeto DATA). Aquí van las etiquetas para elegir según la oferta, el papel en inglés, una descripción llana (desc_en/desc_es: qué es, dónde, qué espacios, qué materiales; sin eslóganes) y los proyectos que no están en la web.",
   "proyectos": {
     "bisbe": {
       "tags": [
@@ -8,8 +8,9 @@
         "luxury",
         "3d"
       ],
-      "lead_en": "A family home in Barcelona, full of light.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Family home on Carrer del Bisbe, Barcelona. Living room, dining room and kitchen in a row; main bedroom, kids' rooms with their own study, guest room, family room and terrace.",
+      "desc_es": "Vivienda familiar en el Carrer del Bisbe, Barcelona. Salón, comedor y cocina seguidos; dormitorio principal, habitaciones de niños con su estudio, cuarto de invitados, sala familiar y terraza."
     },
     "park-turo": {
       "tags": [
@@ -18,8 +19,9 @@
         "mediterranean",
         "3d"
       ],
-      "lead_en": "A hillside Barcelona flat wrapped in warm, natural light.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Family apartment by Turó Park, Barcelona. Honey-toned wood, pale stone and raw textiles. Living and dining room, kitchen, study, main suite, guest bedrooms, kids' rooms and terrace.",
+      "desc_es": "Piso familiar junto al Turó Park, Barcelona. Madera color miel, piedra clara y textiles crudos. Salón-comedor, cocina, estudio, suite principal, dormitorios de invitados, habitaciones de niños y terraza."
     },
     "roca-lisa": {
       "tags": [
@@ -29,8 +31,9 @@
         "hospitality-feel",
         "3d"
       ],
-      "lead_en": "An Ibiza villa that lives turned toward the outdoors.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Villa in Roca Llisa, Ibiza. Living room, kitchen and bar open to the outside; main bedroom with dressing room and bathroom, plus a kids' room. Natural materials and warm tones.",
+      "desc_es": "Villa en Roca Llisa, Ibiza. Salón, cocina y bar abiertos al exterior; dormitorio principal con vestidor y baño, y una habitación de niños. Materiales naturales y tonos cálidos."
     },
     "diagonal-499": {
       "tags": [
@@ -39,8 +42,9 @@
         "quiet-luxury",
         "3d"
       ],
-      "lead_en": "Quiet luxury on Barcelona's Diagonal.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Apartment on Avinguda Diagonal, Barcelona. Oak, veined marble and cream textiles, with indirect light. Living room with fireplace, kitchen-dining room, main bedroom with dressing room, gym and study.",
+      "desc_es": "Piso en la Avinguda Diagonal, Barcelona. Roble, mármol veteado y textiles crudos con luz indirecta. Salón con chimenea, cocina-comedor, dormitorio principal con vestidor, gimnasio y despacho."
     },
     "maduixer-1": {
       "tags": [
@@ -49,8 +53,9 @@
         "outdoor",
         "3d"
       ],
-      "lead_en": "A single-family house that breathes the garden and pool.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Single-family house on Carrer de Maduixer, Barcelona. The day areas open onto the garden and pool; the main bedroom, suite and dressing room sit in a quieter wing. Wood and pale stone.",
+      "desc_es": "Casa unifamiliar en el Carrer de Maduixer, Barcelona. La zona de día se abre al jardín y la piscina; el dormitorio principal, la suite y el vestidor quedan en un ala más tranquila. Madera y piedra clara."
     },
     "maduixer-2": {
       "tags": [
@@ -59,8 +64,9 @@
         "outdoor",
         "3d"
       ],
-      "lead_en": "A two-storey home of light, terraces and pool.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Two-storey house, also on Carrer de Maduixer. Living room, kitchen and study open to two terraces and the pool; the main bedroom and its bathroom are on the private floor.",
+      "desc_es": "Casa de dos plantas, también en el Carrer de Maduixer. Salón, cocina y estudio se abren a dos terrazas y la piscina; el dormitorio principal y su baño están en la planta privada."
     },
     "platja-daro": {
       "tags": [
@@ -68,8 +74,9 @@
         "renovation",
         "3d"
       ],
-      "lead_en": "A full renovation of a Costa Brava apartment.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Full renovation of an apartment in Platja d'Aro, on the Costa Brava. Living-dining room and kitchen joined into one space; main bedroom with dressing room, suites, study and library.",
+      "desc_es": "Reforma integral de un piso en Platja d'Aro, en la Costa Brava. Salón-comedor y cocina unidos en un solo espacio; dormitorio principal con vestidor, suites, despacho y biblioteca."
     },
     "el-tarter": {
       "tags": [
@@ -79,40 +86,41 @@
         "hospitality-feel",
         "3d"
       ],
-      "lead_en": "An Andorra chalet that embraces the mountain.",
-      "role_en": "Interior design · 3D visualisation · at LUV Studio"
+      "role_en": "Interior design and 3D renders, at LUV Studio",
+      "desc_en": "Mountain chalet in El Tarter, Andorra, in the Grandvalira ski area. Living and dining room, suite, dressing room, wine cellar, gym, ski room and parking. Wood, stone and warm textiles.",
+      "desc_es": "Chalet de montaña en El Tarter, Andorra, en Grandvalira. Salón-comedor, suite, vestidor, bodega, gimnasio, ski room y parking. Madera, piedra y textiles cálidos."
     },
     "sisters-kitchen": {
       "tags": [
         "retail",
         "hospitality",
         "f&b",
-        "brand",
-        "built"
+        "brand"
       ],
-      "lead_en": "Soul-warming comfort food, made spatial.",
-      "role_en": "Full design · Retail design"
+      "role_en": "Full store design",
+      "desc_en": "Comfort-food restaurant in Quito. I designed the whole space: layout, counters, seating and materials, all worked out from the brand.",
+      "desc_es": "Restaurante de comida casera en Quito. Diseñé el local entero: distribución, barras, zonas de mesa y materiales, todo a partir de la marca."
     },
     "piza": {
       "tags": [
         "retail",
         "hospitality",
         "f&b",
-        "brand",
-        "built"
+        "brand"
       ],
-      "lead_en": "Author sourdough pizzas in a fast-casual setting.",
-      "role_en": "Full design · Retail design"
+      "role_en": "Full store design",
+      "desc_en": "Sourdough pizzeria in Quito, fast-casual format. Materials, lighting and circulation chosen to match the brand without overdoing it.",
+      "desc_es": "Pizzería de masa madre en Quito, formato fast-casual. Materiales, iluminación y circulación elegidos para que encajen con la marca sin recargarla."
     },
     "holy-cow": {
       "tags": [
         "retail",
         "concept-store",
-        "brand",
-        "built"
+        "brand"
       ],
-      "lead_en": "The creative ice creams.",
-      "role_en": "Retail design · Concept"
+      "role_en": "Concept and store design",
+      "desc_en": "Ice-cream shop in Quito. Concept and store design, with simple materials and a carefully planned route through the space.",
+      "desc_es": "Heladería en Quito. Concepto y diseño del local, con materiales sencillos y un recorrido muy pensado."
     },
     "apartamento-parisino": {
       "tags": [
@@ -120,7 +128,6 @@
         "renovation",
         "classic"
       ],
-      "lead_en": "A classical Barcelona flat, reopened for modern living.",
       "data": {
         "name": "Apartamento <em>Parisino</em>",
         "type": "Residencial · Reforma",
@@ -135,7 +142,9 @@
         "conceptEs": "Reforma integral de un piso clásico de Barcelona, reabierto para la vida contemporánea en torno a una cocina de mármol.",
         "conceptEn": "A full renovation of a classical Barcelona flat, reopened for contemporary living around a marble kitchen."
       },
-      "role_en": "Interior design · Full renovation"
+      "role_en": "Interior design, full renovation",
+      "desc_en": "Full renovation of a classic Barcelona flat, with a new marble kitchen.",
+      "desc_es": "Reforma integral de un piso clásico de Barcelona, con una cocina nueva de mármol."
     }
   }
 }

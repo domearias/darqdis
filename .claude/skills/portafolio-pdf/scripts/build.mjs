@@ -59,23 +59,23 @@ const WEB = leerDataWeb();
 function proyecto(slug) {
   const d = WEB[slug] || (extra[slug] && extra[slug].data);
   if (!d) throw new Error(`Proyecto desconocido: "${slug}". Disponibles: ${[...Object.keys(WEB), ...Object.keys(extra).filter(k => extra[k].data)].join(', ')}`);
-  return { slug, ...d, tags: (extra[slug] || {}).tags || [], leadEn: (extra[slug] || {}).lead_en, roleEn: (extra[slug] || {}).role_en };
+  return { slug, ...d, tags: (extra[slug] || {}).tags || [], roleEn: (extra[slug] || {}).role_en, descEn: (extra[slug] || {}).desc_en, descEs: (extra[slug] || {}).desc_es };
 }
 
 // ---------- textos ----------
 const L = (oferta.idioma || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
 const T = {
-  en: { portfolio: 'Portfolio', preparedFor: 'Prepared for', why: 'Why me', lookingFor: 'You’re looking for', iBring: 'What I bring',
-        work: 'Selected work', relevance: 'Why it matters for', experience: 'Experience', education: 'Education',
-        capabilities: 'Capabilities', software: 'Software', languages: 'Languages', cv: 'Curriculum',
-        talk: 'Let’s <em>talk.</em>', email: 'Email', phone: 'Phone', web: 'Web', linkedin: 'LinkedIn', instagram: 'Instagram',
-        profile: 'Profile', selected: 'Selected projects', fullPortfolio: 'Full portfolio', cvTitle: 'Curriculum Vitae',
+  en: { portfolio: 'Portfolio', application: 'Application', hello: (e) => `Hello ${e} team,`,
+        experience: 'Experience', education: 'Education', skills: 'Skills', software: 'Software', languages: 'Languages',
+        type: 'Type', place: 'Location', year: 'Year', role: 'My role',
+        thanks: 'Thank <em>you.</em>', email: 'Email', phone: 'Phone', web: 'Web', linkedin: 'LinkedIn', instagram: 'Instagram',
+        profile: 'Profile', selected: 'Projects', fullPortfolio: 'Full portfolio',
         months: ['January','February','March','April','May','June','July','August','September','October','November','December'] },
-  es: { portfolio: 'Portafolio', preparedFor: 'Preparado para', why: 'Por qué yo', lookingFor: 'Buscáis', iBring: 'Lo que aporto',
-        work: 'Proyectos seleccionados', relevance: 'Por qué importa para', experience: 'Experiencia', education: 'Formación',
-        capabilities: 'Capacidades', software: 'Software', languages: 'Idiomas', cv: 'Currículum',
-        talk: '¿<em>Hablamos?</em>', email: 'Email', phone: 'Teléfono', web: 'Web', linkedin: 'LinkedIn', instagram: 'Instagram',
-        profile: 'Perfil', selected: 'Proyectos seleccionados', fullPortfolio: 'Portafolio completo', cvTitle: 'Currículum',
+  es: { portfolio: 'Portafolio', application: 'Candidatura', hello: (e) => `Hola, equipo de ${e}:`,
+        experience: 'Experiencia', education: 'Formación', skills: 'Competencias', software: 'Software', languages: 'Idiomas',
+        type: 'Tipo', place: 'Lugar', year: 'Año', role: 'Mi papel',
+        thanks: '<em>Gracias.</em>', email: 'Email', phone: 'Teléfono', web: 'Web', linkedin: 'LinkedIn', instagram: 'Instagram',
+        profile: 'Perfil', selected: 'Proyectos', fullPortfolio: 'Portafolio completo',
         months: ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'] },
 }[L];
 
@@ -119,11 +119,11 @@ function pCover() {
     <div class="cover__panel">
       <div class="cover__top">${h(perfil.wordmark)}</div>
       <div class="cover__mid">
-        <p class="kicker">${h(T.portfolio)} · ${hoy.getFullYear()}</p>
+        <p class="label">${h(T.portfolio)} ${hoy.getFullYear()}</p>
         <p class="cover__role">${h(perfil.titulo[L])}</p>
       </div>
       <div class="cover__for" data-fit>
-        <p class="label">${h(T.preparedFor)}</p>
+        <p class="label">${h(T.application)}</p>
         <p class="cover__company">${h(empresa)}</p>
         <p class="cover__job">${h(puesto)}</p>
         <p class="cover__date">${h(oferta.ciudad || perfil.ciudad)} · ${h(fecha)}</p>
@@ -133,19 +133,19 @@ function pCover() {
   </section>`;
 }
 
-function pWhy() {
-  const encaje = (oferta.encaje || []).map((e) => `
-      <div class="fit__row"><p class="fit__ask">${h(e.piden)}</p><p class="fit__give">${h(e.aporto)}</p></div>`).join('');
+// Página 2: una carta corta, como la escribiría ella. Sin tablas de "encaje".
+function pLetter() {
+  const carta = [].concat(oferta.carta || perfil.resumen[L]);
   return `<section class="page bone why">${chrome()}
     <div class="why__grid">
       <div class="why__photo"><img src="${img(perfil.retrato)}" alt=""></div>
       <div class="why__body">
-        <p class="kicker">01 · ${h(T.why)}</p>
-        <h1 class="why__title" data-fit>${h(oferta.titular || perfil.titulo[L])}</h1>
-        <p class="why__intro" data-fit>${h(oferta.intro || perfil.resumen[L])}</p>
-        ${encaje ? `<div class="fit" data-fit>
-          <div class="fit__row fit__head"><p class="label">${h(T.lookingFor)}</p><p class="label">${h(T.iBring)}</p></div>${encaje}
-        </div>` : ''}
+        <p class="letter__hello">${h(oferta.saludo || T.hello(empresa))}</p>
+        <div class="letter__text" data-fit>${carta.map((t) => `<p>${h(t)}</p>`).join('')}</div>
+        <div class="letter__sign">
+          <p class="letter__name">${h(perfil.nombre)}</p>
+          <p class="letter__meta">${h(perfil.titulo[L])} · ${h(perfil.ciudad)}, ${h(fecha)}</p>
+        </div>
       </div>
     </div>
   </section>`;
@@ -157,9 +157,14 @@ function pProject(p, idx) {
   const imgs = (pick.imagenes && pick.imagenes.length ? pick.imagenes : all).slice(0, 3);
   const [big, ...thumbs] = imgs;
   const tone = idx % 2 ? 'beige' : 'bone';
-  const meta = [L === 'es' ? p.type : (p.typeEn || p.type), p.locShort || p.loc, p.year].filter(Boolean).join(' · ');
-  const lead = pick.lead || (L === 'es' ? p.conceptLead : (p.leadEn || ''));
-  const texto = pick.texto || (L === 'es' ? p.conceptEs : p.conceptEn) || '';
+  // texto llano del proyecto (proyectos-extra.json); si no hay, el de la web
+  const texto = pick.texto || (L === 'es' ? (p.descEs || p.conceptEs) : (p.descEn || p.conceptEn)) || '';
+  const ficha = [
+    [T.type, L === 'es' ? p.type : (p.typeEn || p.type)],
+    [T.place, L === 'es' ? p.loc : (p.loc || '').replace('España', 'Spain')],
+    [T.year, p.year],
+    [T.role, L === 'es' ? p.role : (pick.rol || p.roleEn || plain(p.role))],
+  ].filter(([, v]) => v);
   return `<section class="page ${tone} proj">${chrome()}
     <div class="proj__grid ${thumbs.length ? '' : 'solo'}">
       <div class="proj__media">
@@ -168,15 +173,9 @@ function pProject(p, idx) {
       </div>
       <div class="proj__text">
         <p class="proj__num">${String(idx + 1).padStart(2, '0')}</p>
-        <p class="kicker">${h(T.work)}</p>
         <h2 class="proj__name">${h(p.name)}</h2>
-        <p class="label proj__meta">${h(meta)}</p>
-        ${p.role ? `<p class="proj__role">${h(L === 'es' ? p.role : (pick.rol || p.roleEn || plain(p.role)))}</p>` : ''}
-        <div class="proj__copy" data-fit>
-          ${lead ? `<p class="proj__lead">${h(lead)}</p>` : ''}
-          <p class="proj__desc">${h(texto)}</p>
-        </div>
-        ${pick.porque ? `<div class="proj__why" data-fit><p class="label">${h(T.relevance)} ${h(empresa)}</p><p>${h(pick.porque)}</p></div>` : ''}
+        <div class="proj__copy" data-fit><p class="proj__desc">${h(texto)}</p></div>
+        <div class="proj__facts">${ficha.map(([k, v]) => `<div><span class="label">${h(k)}</span><span>${h(plain(v))}</span></div>`).join('')}</div>
       </div>
     </div>
   </section>`;
@@ -191,8 +190,7 @@ function pCV(tone) {
   return `<section class="page ${tone} cv">${chrome()}
     <div class="cv__grid">
       <div>
-        <p class="kicker">${h(T.cv)}</p>
-        <h2 class="cv__h">${h(T.experience)}</h2>
+        <h2 class="cv__h cv__h--first">${h(T.experience)}</h2>
         <div class="cv__list" data-fit>
           ${exp.map((e) => `<div class="cv__item">
             <p class="cv__when">${h(L === 'es' ? e.fechas_es : e.fechas)}<br>${h(e.ciudad)}</p>
@@ -207,8 +205,8 @@ function pCV(tone) {
           <p class="cv__when">${h(e.fechas)}<br>${h(e.ciudad)}</p>
           <div><p class="cv__role">${h(e.titulo[L])}</p><p class="cv__org">${h(e.centro)} · ${h(e.nota[L])}</p></div>
         </div>`).join('')}
-        <h2 class="cv__h">${h(T.capabilities)}</h2>
-        <div class="chips">${caps.map((c) => `<span>${h(c)}</span>`).join('')}</div>
+        <h2 class="cv__h">${h(T.skills)}</h2>
+        <ul class="skills">${caps.map((c) => `<li>${h(c)}</li>`).join('')}</ul>
         <div class="cv__facts">
           <p><span class="label">${h(T.software)}</span>${h(perfil.software.join(' · '))}</p>
           <p><span class="label">${h(T.languages)}</span>${h(perfil.idiomas[L].join(' · '))}</p>
@@ -232,7 +230,7 @@ function pBack() {
   return `<section class="page dark back">${chrome(true)}
     <div class="back__grid">
       <div>
-        <h2 class="back__title">${T.talk}</h2>
+        <h2 class="back__title">${T.thanks}</h2>
         <p class="back__msg" data-fit>${h(oferta.cierre || '')}</p>
       </div>
       <div class="back__rows">${rows.map(([k, v]) => `<div class="back__row"><span class="label">${h(k)}</span>${v}</div>`).join('')}</div>
@@ -261,8 +259,6 @@ body{font-family:P,sans-serif;font-weight:300;color:var(--ink);-webkit-print-col
 em{font-style:normal;color:var(--acc)}
 .dark em{color:#D8BFA9}
 .kicker,.label{font-weight:500;font-size:6.6pt;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-.kicker{color:var(--acc);display:flex;align-items:center;gap:3mm}
-.kicker::before{content:"";width:8mm;height:.3mm;background:currentColor}
 .dark .label{color:#BDB3A6}
 .hdr,.ftr{position:absolute;left:15mm;right:15mm;display:flex;justify-content:space-between;font-size:6.4pt;font-weight:400;letter-spacing:.06em;color:var(--soft)}
 .hdr{top:7mm} .ftr{bottom:6mm}
@@ -285,14 +281,13 @@ h1,h2,.cover__band,.back__band{font-weight:700;text-transform:uppercase;letter-s
 .why__grid{display:grid;grid-template-columns:82mm 1fr;gap:12mm;height:178mm}
 .why__photo{background:var(--panel);border-radius:var(--r);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
 .why__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-.why__body{display:flex;flex-direction:column;min-height:0}
-.why__title{font-size:26pt;line-height:1.06;margin-top:5mm;max-height:58mm;overflow:hidden}
-.why__intro{font-size:9.6pt;line-height:1.55;margin-top:5mm;max-width:150mm;max-height:36mm;overflow:hidden;color:var(--soft)}
-.fit{margin-top:auto;overflow:hidden;max-height:82mm}
-.fit__row{display:grid;grid-template-columns:1fr 1.35fr;gap:8mm;padding:2.6mm 0;border-top:.25mm solid #CFC7BB}
-.fit__head{border-top:0;padding-bottom:1.5mm}
-.fit__ask{font-weight:500;font-size:8.6pt;line-height:1.35}
-.fit__give{font-size:8.6pt;line-height:1.45;color:var(--soft)}
+.why__body{display:flex;flex-direction:column;min-height:0;padding-top:4mm}
+.letter__hello{font-weight:600;font-size:17pt;letter-spacing:-.01em}
+.letter__text{margin-top:7mm;max-width:158mm;flex:1 1 auto;min-height:0;overflow:hidden}
+.letter__text p{font-size:10.4pt;line-height:1.62;margin-bottom:4mm}
+.letter__sign{margin-top:4mm}
+.letter__name{font-weight:600;font-size:11pt}
+.letter__meta{font-size:7.6pt;color:var(--soft);margin-top:1mm}
 
 /* proyecto */
 .proj__grid{display:grid;grid-template-columns:1fr 84mm;gap:10mm;height:178mm}
@@ -303,28 +298,24 @@ h1,h2,.cover__band,.back__band{font-weight:700;text-transform:uppercase;letter-s
 .proj__text{display:flex;flex-direction:column;min-height:0}
 .proj__num{font-weight:700;font-size:40pt;line-height:.9;color:var(--acc);letter-spacing:-.03em;margin-bottom:4mm}
 .proj__name{font-size:24pt;margin-top:3mm}
-.proj__meta{margin-top:3mm}
-.proj__role{font-size:7.6pt;margin-top:1.5mm;color:var(--soft)}
 .proj__copy{margin-top:6mm;overflow:hidden;flex:1 1 auto;min-height:0}
-.proj__lead{font-weight:400;font-size:11pt;line-height:1.35}
-.proj__desc{font-size:8.6pt;line-height:1.6;margin-top:3mm;color:var(--soft)}
-.proj__why{margin-top:5mm;background:var(--panel);border-radius:var(--r);padding:5mm;max-height:62mm;overflow:hidden;flex:0 0 auto}
-.beige .proj__why{background:var(--bone)}
-.proj__why p:last-child{font-size:8.4pt;line-height:1.5;margin-top:2mm}
-.proj__why .label{color:var(--acc)}
+.proj__desc{font-size:9.4pt;line-height:1.62;color:var(--ink)}
+.proj__facts{flex:0 0 auto;margin-top:5mm}
+.proj__facts div{display:grid;grid-template-columns:20mm 1fr;gap:3mm;padding:2.2mm 0;border-top:.25mm solid #CFC7BB;font-size:7.8pt;line-height:1.4}
+.proj__facts .label{line-height:1.9}
 
 /* cv */
 .cv__grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14mm;height:178mm}
 .cv__grid>div{min-height:0;overflow:hidden}
 .cv__h{font-size:13pt;margin:5mm 0 3mm}
-.cv__side .cv__h:first-child{margin-top:8.5mm}
+.cv__h--first,.cv__side .cv__h:first-child{margin-top:0}
 .cv__item{display:grid;grid-template-columns:22mm 1fr;gap:4mm;padding:2.4mm 0;border-top:.25mm solid #CFC7BB}
 .cv__when{font-size:6.8pt;line-height:1.45;color:var(--soft);font-weight:400}
 .cv__role{font-weight:600;font-size:8.6pt;line-height:1.3}
 .cv__org{font-size:7.4pt;color:var(--acc);font-weight:500;margin-top:.5mm}
 .cv__desc{font-size:7.6pt;line-height:1.5;margin-top:1mm;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:1.8mm}
-.chips span{border:.25mm solid #BDB3A6;border-radius:99px;padding:1.1mm 3mm;font-size:7pt;font-weight:400}
+.skills{list-style:none;columns:2;column-gap:6mm}
+.skills li{font-size:7.6pt;line-height:1.4;padding:.9mm 0;break-inside:avoid}
 .cv__facts{margin-top:5mm;display:grid;gap:2.5mm;font-size:7.8pt;line-height:1.45}
 .cv__facts .label{display:block;margin-bottom:.6mm}
 .cv__extra{color:var(--soft);font-style:normal}
@@ -357,14 +348,12 @@ function cvDoc() {
   const body = `<section class="page cvp">
     <header class="cvp__head">
       <div class="cvp__id">
-        <p class="kicker">${h(T.cvTitle)}</p>
         <h1 class="cvp__name">${h(perfil.nombre)}</h1>
         <p class="cvp__title">${h(perfil.titulo[L])}</p>
         <p class="cvp__contact">
           <a href="mailto:${c.email}">${h(c.email)}</a><span>·</span><a href="tel:${tel}">${h(c.telefono)}</a><span>·</span>${h(oferta.ciudad_cv || perfil.ciudad)}<br>
           <a href="https://${c.web}">${h(c.web)}</a><span>·</span><a href="https://www.${c.linkedin}">${h(c.linkedin)}</a><span>·</span>${h(c.instagram)}
         </p>
-        ${empresa ? `<p class="label cvp__for">${h(T.preparedFor)} ${h(empresa)}${puesto ? ' · ' + h(puesto) : ''}</p>` : ''}
       </div>
       <div class="cvp__photo"><img src="${img(perfil.retrato)}" alt=""></div>
     </header>
@@ -387,7 +376,7 @@ function cvDoc() {
           </div>`).join('')}
         </div>
         <aside class="cvp__side" data-fit>
-          <h2 class="cvp__h">${h(T.capabilities)}</h2>
+          <h2 class="cvp__h">${h(T.skills)}</h2>
           <ul class="cvp__caps">${caps.map((x) => `<li>${h(x)}</li>`).join('')}</ul>
           <h2 class="cvp__h">${h(T.software)}</h2>
           <p class="cvp__small">${h(perfil.software.join(' · '))}</p>
@@ -411,10 +400,8 @@ a{color:inherit;text-decoration:none}
 em{font-style:normal;color:var(--acc)}
 .page{width:210mm;height:297mm;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bone)}
 .kicker,.label{font-weight:500;font-size:6.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
-.kicker{color:var(--acc);display:flex;align-items:center;gap:3mm}
-.kicker::before{content:"";width:8mm;height:.3mm;background:currentColor}
 .cvp__head{background:var(--panel);padding:13mm 14mm 10mm;display:grid;grid-template-columns:1fr 34mm;gap:10mm;align-items:end}
-.cvp__name{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:30pt;line-height:1.02;margin-top:3.5mm}
+.cvp__name{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;font-size:30pt;line-height:1.02}
 .cvp__title{font-size:11.5pt;font-weight:300;margin-top:1.5mm}
 .cvp__contact{font-size:7.6pt;line-height:1.75;margin-top:4mm;font-weight:400}
 .cvp__contact span{margin:0 1.8mm;color:#9C9286}
@@ -450,10 +437,41 @@ em{font-style:normal;color:var(--acc)}
   return `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><title>${h(perfil.nombre)} · CV · ${h(empresa)}</title><style>${cssCV}</style></head><body>${body}</body></html>`;
 }
 
+// ---------- detector de "suena a IA" ----------
+// Frases y palabras que delatan un texto escrito por IA. Si aparecen en la
+// ficha o en perfil.json, el script avisa (no bloquea): reescríbelas en llano.
+const MULETILLAS = [
+  /apasionad|passionate|passion for/i, /\bseamless|sin fisuras/i, /\belevat|\belevar|elevad[oa]/i,
+  /inmersiv|immersive/i, /storytelling|narrativa espacial|spatial storytelling/i, /\bjourney\b|viaje del cliente/i,
+  /sinergi|synerg/i, /\bleverag|apalanc/i, /cutting[- ]edge|vanguardia|state[- ]of[- ]the[- ]art/i,
+  /innovador|innovative|disrupt/i, /hol[ií]stic/i, /tapestry|delve|testament|realm|landscape of/i,
+  /\bnot just\b|\bnot only\b|no solo|no sólo|más que un|more than (a|just)/i,
+  /translat\w* (the )?brand|traduc\w* (la )?(identidad|marca)|brand[- ]to[- ]environment|de marca a espacio/i,
+  /every (single )?detail|cada detalle|hasta el último detalle/i, /perfect match|match perfecto|encaje perfecto/i,
+  /\bthrilled|\bexcited to|me ilusiona|me encantaría formar parte/i, /\bcurated|curad[oa]s?\b/i,
+  /meticulous|meticulos/i, /world[- ]class|de primer nivel|de clase mundial/i, /\bdynamic\b|dinámic/i,
+  /\bunlock|desbloque/i, /\bempower|potenci(ar|ando)/i, /\bfoster|fomentar/i, /\belevated\b/i,
+  /that feels? like|que se sienten?/i, /\bspaces that\b|espacios que (venden|hablan|cuentan)/i,
+  /—/, /\bend-to-end\b/i, /\bownership\b/i, /\bframework/i, /\bI believe\b|creo firmemente/i,
+];
+function textos(o, out = []) {
+  if (typeof o === 'string') out.push(o);
+  else if (Array.isArray(o)) o.forEach((x) => textos(x, out));
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (!k.startsWith('_') && !['portada', 'imagenes', 'slug', 'acento', 'retrato', 'tags', 'id', 'idioma', 'fecha'].includes(k)) textos(v, out);
+  return out;
+}
+const sospechosos = [];
+for (const t of [...textos(oferta), ...textos(perfil)]) {
+  for (const re of MULETILLAS) {
+    const m = plain(t).match(re);
+    if (m) { sospechosos.push(`«${m[0]}» en: ${plain(t).slice(0, 70)}${t.length > 70 ? '…' : ''}`); break; }
+  }
+}
+
 // ---------- documentos ----------
 const docs = [];
 if (solo !== 'cv') {
-  const pages = [pCover(), pWhy(), ...proyectos.map(pProject)];
+  const pages = [pCover(), pLetter(), ...proyectos.map(pProject)];
   pages.push(pCV(proyectos.length % 2 ? 'beige' : 'bone'), pBack());
   docs.push({
     tipo: 'portafolio', out: `${outBase}-portafolio.pdf`, vw: 1123, vh: 794,
@@ -509,3 +527,7 @@ for (const d of docs) {
 await browser.close();
 if (previewDir) console.log(`✓ Vistas previas: ${previewDir}`);
 if (!algunAviso) console.log('✓ Todos los textos caben.');
+if (sospechosos.length) {
+  console.log('⚠ Suena a IA (reescríbelo en llano, con hechos concretos):');
+  [...new Set(sospechosos)].forEach((x) => console.log('  - ' + x));
+} else console.log('✓ Sin muletillas de IA.');

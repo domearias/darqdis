@@ -7,7 +7,7 @@ description: >-
   pegue el texto de la oferta y diga cosas como "hazme el portafolio para esto",
   "quiero aplicar", "me postulo a este trabajo", "portafolio en PDF", "hazme el CV",
   "adapta mi CV", "adapta mi portafolio", o simplemente mande la captura de una vacante a secas. El skill lee
-  la oferta, elige los proyectos que encajan, escribe los textos y genera los dos
+  la oferta, elige los proyectos que encajan, escribe una carta corta y genera los dos
   PDF con la marca darqdis (Poppins, oxblood, beige). Si solo pide uno de los
   dos, genera solo ese. No lo uses para
   cambios de la web ni para la página /application/ (esa es otra cosa).
@@ -18,8 +18,9 @@ description: >-
 Doménica sube la captura de una oferta. Tú le devuelves **dos PDF** listos para
 enviar, adaptados a esa empresa y a ese puesto, a partir de **una sola ficha**:
 
-- **Portafolio** (A4 apaisado, 7–9 páginas): portada "Preparado para {empresa}",
-  "por qué yo" respondiendo a lo que pide la oferta, 3–5 proyectos, CV y contacto.
+- **Portafolio** (A4 apaisado, 7–9 páginas): portada con la empresa y el
+  puesto, una carta corta firmada, 3–5 proyectos (texto llano + ficha: tipo,
+  lugar, año, su papel), CV y contacto.
 - **CV** (A4 vertical, 1 página): cabecera con foto y contacto, perfil adaptado,
   experiencia con viñetas, formación, capacidades, software, idiomas y los mismos
   proyectos en lista. Texto real (seleccionable), así que lo leen bien los
@@ -102,24 +103,45 @@ Etiquetas en `datos/proyectos-extra.json`. Guía rápida:
 
 ## Paso 3 — Escribir los textos
 
+Lo que más importa de este skill: **que no suene a IA.** Doménica lo nota y no
+lo quiere. El diseño ya es sobrio a propósito: no hay eslóganes, ni tablas de
+"lo que pedís / lo que aporto", ni cajas de "por qué importa". La adaptación a
+la oferta está en **qué proyectos eliges, en qué orden, y en la carta**.
+
+Lo que escribes en la ficha:
+
+- `carta` (página 2): 2–3 párrafos, **90–130 palabras en total**, como un email
+  que ella mandaría. Debajo sale su firma.
+  1. A qué puesto aplica y quién es, en una frase o dos.
+  2. Lo que ha hecho que más se parece a lo que piden: empresa, ciudad, tipo de
+     proyecto, qué hacía ella. Hechos, no adjetivos.
+  3. Qué proyectos ha puesto en el PDF y una frase de cierre sencilla.
+- `cv.perfil` (arriba del CV): 2 frases, máx. 40 palabras. Qué es, cuántos años,
+  dónde trabaja ahora y lo más relevante para la oferta. **Ponlo siempre.**
+- `saludo` (opcional): por defecto "Hello {empresa} team," / "Hola, equipo de
+  {empresa}:". Si la oferta da el nombre de quien contrata, úsalo ("Hola, Marta:").
+
 Reglas duras:
 
 - **Nada inventado.** Solo hechos de `perfil.json` y de los proyectos: empresas,
-  años, software, ciudades, lo que hizo. No inventes clientes, cifras, premios
-  ni herramientas que no estén ahí. Si la oferta pide algo que no tiene (ej.
-  Revit avanzado, alemán), no lo pongas en el encaje: elige otro requisito.
-- **Cortos.** Doménica quiere textos con impacto, no largos. Límites:
-  - `titular`: máx. 9 palabras, con **una** palabra clave entre `<em>…</em>`
-    (sale en oxblood).
-  - `intro`: máx. 55 palabras. Primera frase sobre lo que la empresa necesita,
-    luego por qué ella encaja. En primera persona.
-  - `encaje`: 3–4 filas. `piden` máx. 6 palabras (con palabras de la oferta);
-    `aporto` máx. 18 palabras, con una prueba concreta (empresa, proyecto, software).
-  - `porque` de cada proyecto: máx. 25 palabras, ligado a algo de la oferta.
-  - `cierre`: máx. 30 palabras, cercano, sin frases hechas.
-- **Voz natural**, nada de tono de IA: evita "apasionada", "sinergia",
-  "no solo X sino Y", tríadas forzadas, guiones largos por todas partes.
+  años, ciudades, software, qué espacios tenía cada proyecto. No inventes
+  clientes, cifras, premios, logros, disponibilidad ni si un proyecto está
+  construido. Si la oferta pide algo que no tiene (Revit avanzado, alemán), no
+  lo menciones.
+- **Escribe como habla una persona.** Frases cortas y normales, con sujeto y
+  verbo. Nombres concretos (Marina Group, Ibiza, SketchUp) en vez de conceptos
+  ("experiencias", "identidad", "visión").
+- **Prohibido** (el script avisa si se cuela alguna): apasionada, elevar/elevated,
+  inmersivo, storytelling, journey, sinergia, innovador, holístico, "no solo X
+  sino Y", "más que un…", "traducir la identidad de marca", "brand-to-environment",
+  "cada detalle", "espacios que venden/hablan", "que se siente como", end-to-end,
+  ownership, framework, "creo firmemente", "match perfecto", "me ilusiona", curado,
+  meticuloso, dinámico, y el guion largo (—).
+- **Sin trucos de IA:** nada de tríadas por sistema ("concepto, materiales y
+  luz" en cada frase), frases de una línea para cerrar con efecto, preguntas
+  retóricas, ni empezar todos los párrafos igual.
 - **Idioma**: todo en el idioma de la oferta. En español de España (buscáis, os).
+- Si tienes el skill `humanizer`, pásale la carta antes de generar.
 
 Opcionales:
 
@@ -130,12 +152,10 @@ Opcionales:
   corta de la página de CV del portafolio (mismos hechos; máx. 35 palabras).
 - `experiencia.puntos`: `{ "marina": ["…", "…"] }` para reenfocar las viñetas
   del CV (2–3 viñetas, máx. 16 palabras cada una, mismos hechos que
-  `perfil.json`). Úsalo para meter las palabras clave de la oferta.
-- `cv.perfil`: el perfil de arriba del CV, adaptado a la oferta. Máx. 40
-  palabras, sin "apasionada" ni frases hechas. Si no, sale el resumen genérico.
-  **Ponlo siempre**: es lo primero que lee el reclutador.
-- `capacidades`: lista propia de 8–10 capacidades (sacadas de `perfil.json`)
-  ordenadas según la oferta. Si no, salen las de siempre.
+  `perfil.json`). Úsalo para usar las palabras de la oferta (si piden "store
+  roll-out", di "store roll-out" donde sea verdad), no para adornar.
+- `capacidades`: lista propia de 8–10 competencias (sacadas de `perfil.json`,
+  cosas que se saben hacer, no cualidades) ordenadas según la oferta. Si no, salen las de siempre.
 - `acento`: color de acento. Por defecto el oxblood de la marca `#5C2E26`. Usa
   el color de la empresa solo si ella lo pide, y solo si es oscuro (se lee
   sobre fondo claro).
@@ -158,6 +178,8 @@ la nube): `npm i -g playwright` y `npx playwright install chromium`.
 
 ## Paso 5 — Revisar
 
+- Si el script dice **"Suena a IA"**, reescribe esas frases en llano (no
+  basta con cambiar la palabra por un sinónimo) y vuelve a generar.
 - Si el script dice **"Textos que no caben"**, acorta ese texto en la ficha y
   vuelve a generar. No toques el CSS para que quepa.
 - El CV tiene que caber en **una** página: si avisa que no cabe, recorta
