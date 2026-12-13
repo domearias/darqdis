@@ -1,0 +1,267 @@
+{
+  "_nota": "Fuente de verdad del CV para el portafolio PDF. Sacado de application/index.html. Si cambia el CV, cámbialo aquí (y en la web).",
+  "nombre": "Doménica Arias",
+  "wordmark": "doménica.arqdis",
+  "titulo": {
+    "en": "Architect & Interior Designer",
+    "es": "Arquitecta & Interiorista"
+  },
+  "ciudad": "Barcelona",
+  "retrato": "portrait-2.png",
+  "contacto": {
+    "email": "domearias@hotmail.com",
+    "telefono": "+34 653 237 082",
+    "web": "darqdis.com",
+    "linkedin": "linkedin.com/in/doménica-arias-tutillo",
+    "instagram": "@domenica.arqdis"
+  },
+  "resumen": {
+    "en": "Architect and interior designer. Six years working on shops, restaurants and homes, from the first layout to the finished site. At LUV Studio in Barcelona since 2025.",
+    "es": "Arquitecta e interiorista. Seis años haciendo tiendas, restaurantes y viviendas, desde la primera distribución hasta la obra terminada. En LUV Studio, Barcelona, desde 2025."
+  },
+  "experiencia": [
+    {
+      "id": "luv",
+      "fechas": "2025 – Now",
+      "fechas_es": "2025 – Hoy",
+      "ciudad": "Barcelona",
+      "rol": {
+        "en": "3D Concept Developer",
+        "es": "3D Concept Developer"
+      },
+      "empresa": "LUV Studio",
+      "tags": [
+        "residential",
+        "luxury",
+        "3d",
+        "commercial",
+        "documentation"
+      ],
+      "desc": {
+        "en": "Interiors for high-end homes in Barcelona, Ibiza, the Costa Brava and Andorra: layouts, materials, lighting, custom furniture and renders.",
+        "es": "Interiores de viviendas de alta gama en Barcelona, Ibiza, la Costa Brava y Andorra: distribución, materiales, iluminación, mobiliario a medida y renders."
+      },
+      "puntos": {
+        "en": [
+          "Interiors for high-end homes in Barcelona, Ibiza, the Costa Brava and Andorra.",
+          "Layouts, materials, lighting and custom furniture for each home.",
+          "Renders in SketchUp, Enscape and V-Ray; drawings in AutoCAD for contractors and suppliers."
+        ],
+        "es": [
+          "Interiores de viviendas de alta gama en Barcelona, Ibiza, la Costa Brava y Andorra.",
+          "Distribución, materiales, iluminación y mobiliario a medida de cada vivienda.",
+          "Renders en SketchUp, Enscape y V-Ray; planos en AutoCAD para contratistas y proveedores."
+        ]
+      }
+    },
+    {
+      "id": "bauden",
+      "fechas": "2023 – 2024",
+      "fechas_es": "2023 – 2024",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Project Manager",
+        "es": "Project Manager"
+      },
+      "empresa": "Bauden Architects",
+      "tags": [
+        "retail",
+        "hospitality",
+        "management",
+        "budget",
+        "construction"
+      ],
+      "desc": {
+        "en": "Ran shop and restaurant projects from design to handover, dealing with contractors, schedules and budgets.",
+        "es": "Llevé proyectos de tiendas y restaurantes del diseño a la entrega, con contratistas, plazos y presupuestos."
+      },
+      "puntos": {
+        "en": [
+          "Ran shop and restaurant projects from design to handover.",
+          "Dealt with contractors, schedules and budgets, often on several sites at the same time.",
+          "Prepared drawings, 3D models and cost estimates for each project."
+        ],
+        "es": [
+          "Llevé proyectos de tiendas y restaurantes del diseño a la entrega.",
+          "Coordiné contratistas, plazos y presupuestos, a menudo en varias obras a la vez.",
+          "Preparé planos, modelos 3D y presupuestos de cada proyecto."
+        ]
+      }
+    },
+    {
+      "id": "marina",
+      "fechas": "2022 – 2023",
+      "fechas_es": "2022 – 2023",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Architect · Retail & Commercial",
+        "es": "Arquitecta · Retail & Comercial"
+      },
+      "empresa": "Marina Group",
+      "tags": [
+        "retail",
+        "commercial",
+        "brand",
+        "construction",
+        "customer-flow"
+      ],
+      "desc": {
+        "en": "Shop and commercial interiors, from the client's brief to the site.",
+        "es": "Interiores de tiendas y locales comerciales, del brief del cliente a la obra."
+      },
+      "puntos": {
+        "en": [
+          "Shop and commercial interiors, from the client's brief to the site.",
+          "Store layouts and customer flow, based on each brand's guidelines.",
+          "Drawings and 3D in SketchUp, AutoCAD, V-Ray and Revit."
+        ],
+        "es": [
+          "Interiores de tiendas y locales comerciales, del brief del cliente a la obra.",
+          "Distribución de tienda y circulación de clientes según el manual de cada marca.",
+          "Planos y 3D en SketchUp, AutoCAD, V-Ray y Revit."
+        ]
+      }
+    },
+    {
+      "id": "omah",
+      "fechas": "2021 – 2022",
+      "fechas_es": "2021 – 2022",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Junior Architect",
+        "es": "Arquitecta Junior"
+      },
+      "empresa": "OMAH Creative Design",
+      "tags": [
+        "hospitality",
+        "retail",
+        "moodboards",
+        "drawings",
+        "3d"
+      ],
+      "desc": {
+        "en": "Restaurant and shop interiors: moodboards, layouts, technical drawings and 3D.",
+        "es": "Interiores de restaurantes y tiendas: moodboards, distribución, planos técnicos y 3D."
+      },
+      "puntos": {
+        "en": [
+          "Restaurant and shop interiors for the studio's clients.",
+          "Moodboards, layouts, technical drawings and 3D models."
+        ],
+        "es": [
+          "Interiores de restaurantes y tiendas para los clientes del estudio.",
+          "Moodboards, distribuciones, planos técnicos y modelos 3D."
+        ]
+      }
+    },
+    {
+      "id": "construbal",
+      "fechas": "2020",
+      "fechas_es": "2020",
+      "ciudad": "Quito",
+      "rol": {
+        "en": "Architecture & Graphic Design Intern",
+        "es": "Prácticas de Arquitectura y Diseño Gráfico"
+      },
+      "empresa": "Construbal",
+      "tags": [
+        "branding",
+        "graphic",
+        "real-estate"
+      ],
+      "desc": {
+        "en": "Half architecture, half graphic design at a construction and real-estate company. Redesigned its brand identity.",
+        "es": "Mitad arquitectura, mitad diseño gráfico en una constructora e inmobiliaria. Rediseñé su identidad de marca."
+      },
+      "puntos": {
+        "en": [
+          "Half architecture, half graphic design at a construction and real-estate company.",
+          "Redesigned the company's brand identity."
+        ],
+        "es": [
+          "Mitad arquitectura, mitad diseño gráfico en una constructora e inmobiliaria.",
+          "Rediseñé la identidad de marca de la empresa."
+        ]
+      }
+    }
+  ],
+  "educacion": [
+    {
+      "fechas": "2025",
+      "ciudad": "Barcelona",
+      "titulo": {
+        "en": "Master in Advanced Design Management, Strategy & Entrepreneurship",
+        "es": "Máster en Advanced Design Management, Strategy & Entrepreneurship"
+      },
+      "centro": "ELISAVA",
+      "nota": {
+        "en": "Scholarship",
+        "es": "Con beca"
+      }
+    },
+    {
+      "fechas": "2017 – 2022",
+      "ciudad": "Quito",
+      "titulo": {
+        "en": "Degree in Architecture",
+        "es": "Arquitectura"
+      },
+      "centro": "USFQ",
+      "nota": {
+        "en": "Minor in Graphic Design",
+        "es": "Minor en Diseño Gráfico"
+      }
+    }
+  ],
+  "capacidades": {
+    "en": [
+      "Space planning",
+      "Shop and restaurant design",
+      "Pop-ups and events",
+      "Materials and finishes",
+      "Lighting",
+      "Custom furniture",
+      "Construction drawings",
+      "3D renders",
+      "Budgets and site follow-up",
+      "Client presentations"
+    ],
+    "es": [
+      "Distribución de espacios",
+      "Diseño de tiendas y restaurantes",
+      "Pop-ups y eventos",
+      "Materiales y acabados",
+      "Iluminación",
+      "Mobiliario a medida",
+      "Planos de obra",
+      "Renders 3D",
+      "Presupuestos y seguimiento de obra",
+      "Presentaciones a cliente"
+    ]
+  },
+  "software": [
+    "SketchUp",
+    "Layout",
+    "Enscape",
+    "D5",
+    "V-Ray",
+    "AutoCAD",
+    "Revit",
+    "Photoshop",
+    "Illustrator"
+  ],
+  "idiomas": {
+    "en": [
+      "Spanish · Native",
+      "English · Professional (C1)"
+    ],
+    "es": [
+      "Español · Nativo",
+      "Inglés · Profesional (C1)"
+    ]
+  },
+  "extra": {
+    "en": "I also run darqdis, where I teach SketchUp and Layout to architects (50K+ followers).",
+    "es": "También llevo darqdis, donde enseño SketchUp y Layout a arquitectos (+50K seguidores)."
+  }
+}

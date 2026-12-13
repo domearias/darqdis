@@ -7,3 +7,7 @@ Thumbs.db
 darqdis-sistema-v3.md
 __pycache__/
 *.pyc
+# portafolios PDF generados (se guardan solo las fichas .json)
+_meta/portafolios/*.pdf
+_meta/portafolios/*.html
+_meta/portafolios/vista/

@@ -1,0 +1,23 @@
+{
+  "_nota": "Ejemplo de prueba con una empresa inventada. Es la forma que Claude rellena a partir de la captura de la oferta.",
+  "idioma": "en",
+  "empresa": "Casa Norte",
+  "puesto": "Retail Interior Designer",
+  "ciudad": "Barcelona",
+  "portada": "piza.jpg",
+  "carta": [
+    "I'm applying for the Retail Interior Designer role. I'm an architect based in Barcelona, and before moving here most of my work was shops and restaurants in Quito.",
+    "At Marina Group I designed store interiors from the brief to the site. At Bauden I ran retail and restaurant projects and dealt with contractors, schedules and budgets, often on several sites at once. Since 2025 I've been at LUV Studio, designing high-end homes in Barcelona, Ibiza and Andorra.",
+    "I've put four projects in this portfolio: three shops and restaurants in Quito and one recent home in Barcelona. I'd be glad to talk you through any of them."
+  ],
+  "proyectos": [
+    { "slug": "sisters-kitchen" },
+    { "slug": "piza" },
+    { "slug": "holy-cow" },
+    { "slug": "diagonal-499" }
+  ],
+  "experiencia": { "orden": ["marina", "bauden", "luv", "omah", "construbal"] },
+  "cv": {
+    "perfil": "Architect and interior designer. Six years on shops, restaurants and homes, from the first layout to the finished site. Before Barcelona, I designed and ran retail projects in Quito for Marina Group and Bauden."
+  }
+}
